@@ -1,11 +1,39 @@
 {
   "name": "AltGallery · LBox",
-  "subtitle": "Curated AltStore sources for IPA projects on GitHub",
+  "subtitle": "Curated AltStore sources for open-source iOS apps on GitHub",
   "description": "AltStore sources generated from GitHub Releases by AltGallery",
   "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/assets/icon.png",
   "website": "https://github.com/bebound/AltGallery",
   "tintColor": "#3B82F6",
   "apps": [
+    {
+      "name": "Account Atlas",
+      "bundleIdentifier": "dev.huichen.atlas",
+      "developerName": "Ckxkx",
+      "subtitle": "记录邮箱和手机号绑定的各类账号",
+      "localizedDescription": "记录每个邮箱、手机号注册或绑定了哪些网站和 App。支持卡包视图、关系图、隐私打码与可选的端到端加密同步，数据默认仅保存在本地。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/wallet.webp"
+      ],
+      "tintColor": "#0A84FF",
+      "versions": [
+        {
+          "version": "2.5",
+          "date": "2026-11-27T07:11:04Z",
+          "localizedDescription": "## 更新内容\n\n- version.json：2.5 更新说明\n- 编辑 App：更换图标菜单加入「从 App Store 搜索」（iOS / 安卓 / 网页）。打开即用当前名称搜索，改名后防抖再搜；点结果立刻显示图标，并按添加流程下载、缩成 128px 保存；取消不改动；没有结果显示「没有找到」，断网显示「网络不可用」；图标下载中暂不能保存，下载失败保留原图标\n- 安卓：弹出页上滑时不画阴影（整屏圆角层的 20dp 阴影每帧重算），停稳后随玻璃一起淡入\n- iOS：切回「全部 App」时分类标签仍会闪成灰白块（录屏确认是页面已显示后玻璃重新生成），未选中标签改用平面玻璃底色、不再用实时 glassEffect；同时恢复 fad995e（关系图页切换主题用定格位图，之前误以为是它导致闪烁而撤回）\n- 安卓：弹出页上滑一直有点卡（液态玻璃之前就有）。加入 profileinstaller，安装时就装好 Compose / Material3 自带的 baseline profile；蓝奏云侧载的 APK 拿不到 Play 的云端配置，之前 Compose 长期以解释 / JIT 运行\n- 安卓：弹出页上滑卡顿（滑动时每帧都对整屏背景重新模糊 + 透镜着色器）。弹出页移动 / 拖动时先用不透明底色，停稳后 0.22 秒淡入液态玻璃；标签栏不变\n- 撤回 fad995e：drawHierarchy 画不出液态玻璃，定格图和屏幕不一致，切换主题时反而闪烁；恢复 snapshotView\n- iOS：关系图页切换白天 / 夜间会闪一下直接变黑（snapshotView 是实时镜像，不是定格画面），改为 drawHierarchy 渲染一张定格位图再做圆形展开\n- iOS 分类管理：拖动排序后点分类改名会卡住（列表常驻编辑模式 + 行内按钮弹文本框 alert）。改为右上角「排序 / 完成」切换排序模式，平时点分类改名、左滑删除；改名 / 添加用小弹页，输入框自动聚焦，名字不行就在原地提示\n- 自定义分类：默认加入「生活」（美团 / 饿了么 / 大众点评归入）；设置 › 分类管理 可添加、改名（用到它的 App 一起改）、删除（App 移到「其他」）、拖动排序，「其他」固定在最后；分类表存在同步数据里（categories + categoriesAt，同步取最近改过的一方，账号用到但表里没有的分类补在末尾）；编辑 App 的分类选择里加「编辑分类…」；全部 App 分组、筛选、添加 App 分组、分享图都按这个顺序；备份 / 恢复点 / 导入带上分类；App Store 的 Lifestyle / 美食佳饮 归入生活（仅在没有更具体的分类时）\n- WebDAV：首次开启坚果云报「找不到这个目录」（坚果云对还没建的 AccountAtlas 文件夹返回 409 而不是 404，读取时 409 也按「还没有文件」处理，随后自动建目录）\n- WebDAV 支持任意服务器：不再预填坚果云地址，改为一排预设（坚果云 / 群晖 NAS / Nextcloud / AList / InfiniCLOUD / Koofr / pCloud / 自定义），点了只填服务器地址；模板地址点后聚焦让用户改主机，没改完会提示；401 等错误不再默认说坚果云；局域网 NAS 可用 http（iOS 仅加 NSAllowsLocalNetworking，安卓仅允许 IP / .local / 单段主机名走 http，外网提示用 https）\n- WebDAV 同步（iOS / 安卓）：同步方式可选 GitHub Gist / Gitee / WebDAV（默认坚果云 dav.jianguoyun.com/dav/，需第三方应用密码）；文件存于 <服务器>/AccountAtlas/atlas.enc.json，与 Gist 同一加密格式和合并逻辑，ETag + If-Match 防覆盖；网页版仍只支持 Gist（坚果云无 CORS），加一行说明\n- iOS：关系图右侧 App 小块偶尔点了没反应 / 延迟（空白处取消聚焦改为底层图层，不再和节点按钮抢手势）；读数据时去掉重复 id，防止列表因重复 id 闪退\n- iOS：从关系图切回「全部 App」时分类标签闪白（iOS 26 液态玻璃不能在半透明父视图里绘制，切页改为只滑入不淡入；标签玻璃合并为一组）\n- 安卓：Liquid Glass 液态玻璃（底部标签栏、弹出页、对话框）\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.4...v2.5",
+          "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v2.5/Atlas.ipa",
+          "size": 4468980,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "2.5",
+      "versionDate": "2026-11-27T07:11:04Z",
+      "downloadURL": "https://github.com/Ckxkx/account-atlas/releases/download/v2.5/Atlas.ipa",
+      "size": 4468980,
+      "versionDescription": "## 更新内容\n\n- version.json：2.5 更新说明\n- 编辑 App：更换图标菜单加入「从 App Store 搜索」（iOS / 安卓 / 网页）。打开即用当前名称搜索，改名后防抖再搜；点结果立刻显示图标，并按添加流程下载、缩成 128px 保存；取消不改动；没有结果显示「没有找到」，断网显示「网络不可用」；图标下载中暂不能保存，下载失败保留原图标\n- 安卓：弹出页上滑时不画阴影（整屏圆角层的 20dp 阴影每帧重算），停稳后随玻璃一起淡入\n- iOS：切回「全部 App」时分类标签仍会闪成灰白块（录屏确认是页面已显示后玻璃重新生成），未选中标签改用平面玻璃底色、不再用实时 glassEffect；同时恢复 fad995e（关系图页切换主题用定格位图，之前误以为是它导致闪烁而撤回）\n- 安卓：弹出页上滑一直有点卡（液态玻璃之前就有）。加入 profileinstaller，安装时就装好 Compose / Material3 自带的 baseline profile；蓝奏云侧载的 APK 拿不到 Play 的云端配置，之前 Compose 长期以解释 / JIT 运行\n- 安卓：弹出页上滑卡顿（滑动时每帧都对整屏背景重新模糊 + 透镜着色器）。弹出页移动 / 拖动时先用不透明底色，停稳后 0.22 秒淡入液态玻璃；标签栏不变\n- 撤回 fad995e：drawHierarchy 画不出液态玻璃，定格图和屏幕不一致，切换主题时反而闪烁；恢复 snapshotView\n- iOS：关系图页切换白天 / 夜间会闪一下直接变黑（snapshotView 是实时镜像，不是定格画面），改为 drawHierarchy 渲染一张定格位图再做圆形展开\n- iOS 分类管理：拖动排序后点分类改名会卡住（列表常驻编辑模式 + 行内按钮弹文本框 alert）。改为右上角「排序 / 完成」切换排序模式，平时点分类改名、左滑删除；改名 / 添加用小弹页，输入框自动聚焦，名字不行就在原地提示\n- 自定义分类：默认加入「生活」（美团 / 饿了么 / 大众点评归入）；设置 › 分类管理 可添加、改名（用到它的 App 一起改）、删除（App 移到「其他」）、拖动排序，「其他」固定在最后；分类表存在同步数据里（categories + categoriesAt，同步取最近改过的一方，账号用到但表里没有的分类补在末尾）；编辑 App 的分类选择里加「编辑分类…」；全部 App 分组、筛选、添加 App 分组、分享图都按这个顺序；备份 / 恢复点 / 导入带上分类；App Store 的 Lifestyle / 美食佳饮 归入生活（仅在没有更具体的分类时）\n- WebDAV：首次开启坚果云报「找不到这个目录」（坚果云对还没建的 AccountAtlas 文件夹返回 409 而不是 404，读取时 409 也按「还没有文件」处理，随后自动建目录）\n- WebDAV 支持任意服务器：不再预填坚果云地址，改为一排预设（坚果云 / 群晖 NAS / Nextcloud / AList / InfiniCLOUD / Koofr / pCloud / 自定义），点了只填服务器地址；模板地址点后聚焦让用户改主机，没改完会提示；401 等错误不再默认说坚果云；局域网 NAS 可用 http（iOS 仅加 NSAllowsLocalNetworking，安卓仅允许 IP / .local / 单段主机名走 http，外网提示用 https）\n- WebDAV 同步（iOS / 安卓）：同步方式可选 GitHub Gist / Gitee / WebDAV（默认坚果云 dav.jianguoyun.com/dav/，需第三方应用密码）；文件存于 <服务器>/AccountAtlas/atlas.enc.json，与 Gist 同一加密格式和合并逻辑，ETag + If-Match 防覆盖；网页版仍只支持 Gist（坚果云无 CORS），加一行说明\n- iOS：关系图右侧 App 小块偶尔点了没反应 / 延迟（空白处取消聚焦改为底层图层，不再和节点按钮抢手势）；读数据时去掉重复 id，防止列表因重复 id 闪退\n- iOS：从关系图切回「全部 App」时分类标签闪白（iOS 26 液态玻璃不能在半透明父视图里绘制，切页改为只滑入不淡入；标签玻璃合并为一组）\n- 安卓：Liquid Glass 液态玻璃（底部标签栏、弹出页、对话框）\n\n## 下载\n\n- **Atlas.apk**：安卓（Android 8.0+），直接安装；覆盖安装，数据保留。\n- **Atlas.ipa**：iPhone（iOS 17+），未签名，用 SideStore / 爱思助手 / Sideloadly / 全能签自签后安装。\n- 网页版：https://huichen.dev/account-atlas/\n\n完整改动：https://github.com/Ckxkx/account-atlas/compare/v2.4...v2.5",
+      "minOSVersion": "17.0"
+    },
     {
       "name": "Aidoku",
       "bundleIdentifier": "app.aidoku.Aidoku",
@@ -146,19 +174,19 @@
       "tintColor": "#F0E0D0",
       "versions": [
         {
-          "version": "1.5.27",
-          "date": "2026-10-05T03:15:29Z",
-          "localizedDescription": "- 修复内存泄漏的问题",
-          "downloadURL": "https://github.com/Sle2p/AniCh/releases/download/1.5.27/anich-ios-no_sign-1.5.27.ipa",
-          "size": 41226765,
+          "version": "1.5.28",
+          "date": "2026-11-27T01:01:29Z",
+          "localizedDescription": "- 播放信息中新增软硬解码状态显示功能\r\n- 画廊来源地址支持点击复制\r\n- 修复画廊每次打开详情评论都会重新加载的问题\r\n- 修复部分线路花屏或缺少前几秒画面的问题\r\n- 修复处于画中画模式时弹幕开关被隐藏的问题\r\n- 修复打开线路面板导致界面卡死的问题\r\n- 修复线路面板部分视频无法正确探测大小的问题\r\n- 修复线路面板无法正确显示错误码的问题\r\n- 修复触控板无法双指滑动滚动的问题 (#107)\r\n- 升级battery_plus的版本 (#106)",
+          "downloadURL": "https://github.com/Sle2p/AniCh/releases/download/1.5.28/anich-ios-no_sign-1.5.28.ipa",
+          "size": 41232889,
           "minOSVersion": "12.0"
         }
       ],
-      "version": "1.5.27",
-      "versionDate": "2026-10-05T03:15:29Z",
-      "downloadURL": "https://github.com/Sle2p/AniCh/releases/download/1.5.27/anich-ios-no_sign-1.5.27.ipa",
-      "size": 41226765,
-      "versionDescription": "- 修复内存泄漏的问题",
+      "version": "1.5.28",
+      "versionDate": "2026-11-27T01:01:29Z",
+      "downloadURL": "https://github.com/Sle2p/AniCh/releases/download/1.5.28/anich-ios-no_sign-1.5.28.ipa",
+      "size": 41232889,
+      "versionDescription": "- 播放信息中新增软硬解码状态显示功能\r\n- 画廊来源地址支持点击复制\r\n- 修复画廊每次打开详情评论都会重新加载的问题\r\n- 修复部分线路花屏或缺少前几秒画面的问题\r\n- 修复处于画中画模式时弹幕开关被隐藏的问题\r\n- 修复打开线路面板导致界面卡死的问题\r\n- 修复线路面板部分视频无法正确探测大小的问题\r\n- 修复线路面板无法正确显示错误码的问题\r\n- 修复触控板无法双指滑动滚动的问题 (#107)\r\n- 升级battery_plus的版本 (#106)",
       "minOSVersion": "12.0"
     },
     {
@@ -296,19 +324,19 @@
       "tintColor": "#3CAEFF",
       "versions": [
         {
-          "version": "2.6.1",
-          "date": "2026-11-25T19:03:43Z",
-          "localizedDescription": "Everything below is compared with 2.6.0.\n\n## New\n\n**Report a Problem.** (@J1coding: #1032) Settings has a new Diagnostics page and the pause menu has a Report a Problem row. They bundle recent logs, settings, crash files, a photo and the paused frame into one report, with sensitive details redacted. After a crash, a freeze or a failed start, the next launch asks once whether you want to send one.\n\n**Automatic Performance Tuning.** (@bmdhacks) A new switch in the emulator settings tries lower resolution, blending accuracy and other options on its own when a game runs slow. It keeps what helps and tells you on screen. It can also lower the emulated CPU clock when the device can't keep up. It is off by default.\n\n**Rebuilt pad layout editor.** (@J1coding: #1065) The old editor is gone, and every entry point now opens the new one: Settings > Virtual Pad > Edit Layout, the pause menu, Per-Game Settings > Pad and the library's game menu. It works with a controller and VoiceOver. You can move, resize and fade pad pieces from 10 percent to full opacity, including the whole D-pad or face button cluster as one piece.\n\n**Floating sticks and L3/R3 in layouts.** (@J1coding: #1065) Each stick can float or stay put, overriding the global Dynamic Thumbsticks setting, and can have its own touch zone. L3 and R3 buttons can be shown, placed and sized like Select and Start. They start hidden, so your existing layouts play as before.\n\n**iPhone Duo support.** (@J1coding) The pause card and in-game panels now lay themselves out around the hinge and fold. Folding or unfolding with the pause card open keeps the item your controller had selected instead of jumping back to Resume. The on-screen pad is refit to the shorter portrait screens, OrbitKeys sizes its keys by window size so the inner screen no longer gets phone-sized keys, and the library, pad editor and menus no longer flip between portrait and landscape when the on-screen keyboard shrinks the window.\n\n## Controls and menus\n\n**Held keys keep moving.** (@J1coding: #1060) Holding an arrow key on a keyboard now keeps moving through menus the way a held D-pad does. In the Use Controller Navigation? alert, Return and space press the highlighted button.\n\n**Haptic Feedback follows the setting.** (@J1coding: #907, #1040, #1053) Turning it off in the middle of a game now stops the phone rumble at the next rumble change, instead of at the next game. The switch now also covers the iPhone game rumble, which ignored it before.\n\n**Hidden pad stays hidden.** (@J1coding: #1002) A virtual pad you hid stays hidden after you open and close the menu.\n\n**Speed shortcut keeps its place.** (@J1coding: #909, #1002) After a trip to the menu, the speed shortcut keeps stepping from the speed the game is really running at.\n\n**Game Library fixes.** (@J1coding: #1002) Renamed games stay in their sorted place when you favorite or unfavorite them. A long press on a card no longer sometimes boots the game after a rotation. The library also decides portrait or landscape in one place, so card settings, layout and the launch animation agree.\n\n**Right-to-left and VoiceOver.** (@J1coding) In languages such as Arabic, the controller focus ring is no longer drawn mirrored away from the control it belongs to. There are also small VoiceOver and layout fixes on every device.\n\n**Version opens About.** (@J1coding: #1002) The Version row in the Settings list now opens the About page, the same way Licenses and Help open their pages.\n\n## Speed\n\n**New VU1 compiler, on by default.** (@bmdhacks) A new whole-program compiler for the PS2's vector unit 1 now runs on top of the existing one. It builds its code on a background thread and falls back to the old compiler when it has to. Compiled code is saved per game and kept in memory, so slow storage no longer stalls save state loads or quitting, and games that move their routines around in memory no longer make it compile the same routine over and over. Turning the compiler off clears the code it saved.\n\n**Faster vector unit code.** (@bmdhacks: #795, #827, #835) Many small improvements to the recompiled vector unit code and its sync with the main CPU do the same work with fewer instructions. Jump tables for vector unit code now only use memory for the parts a game actually fills in.\n\n**Faster game code.** (@bmdhacks, @pstef, @jaypume: #827, #918) Loads and stores in recompiled game code take fewer CPU instructions. Multiplies and divides by constants, multiply-add steps and pairs of shifts compile to fewer instructions, and the main CPU does less work on event checks and system calls. Code for the console's I/O processor is compiled more efficiently too. New code also compiles with fewer stalls.\n\n**Less work per draw.** (@bmdhacks, @sunshineinabox) The graphics thread spends less time on palettes and texture lookups, draws reuse the setup of recent similar draws, triangle strips and sprite pairs are processed in bulk, and repeated copy draws are skipped once they have been recorded. Burnout 3, Baldur's Gate: Dark Alliance, MotoGP, Sly 3 and Spider-Man 3 all benefit.\n\n**Fewer GPU waits.** (@bmdhacks, @sunshineinabox) Games that read the screen back to the CPU, such as Metal Gear Solid 3, SOCOM II and The Punisher, wait less. Several reads now share one trip to the GPU and results are written back a block at a time. Elemental Gelade's depth buffer move stays on the GPU, and draws that hold back alpha bits read their target less often.\n\n**Faster software renderer.** (@bmdhacks) It copies sprites into 16-bit and 32-bit frames straight from memory, which helps sprite-heavy games such as Spider-Man 3 and Stuntman. It also builds only the colour and fog table entries each row needs.\n\n**Faster sound.** (@bmdhacks, @sunshineinabox) Time stretching and surround expansion run on their own thread, and the sound chip mixer does less work for every voice and sample, using the CPU's vector instructions for interpolation and reverb. Stopping a sound stream no longer waits for queued audio.\n\n**Faster movies and texture packs.** (@sunshineinabox) In-game video decoding is quicker, and texture packs decode faster: BC7 textures use vector instructions and JPEG textures decode straight to RGBA.\n\n**Bigger image upload buffers.** (@sunshineinabox) Large image uploads used to fill a 9 MB buffer and make the CPU wait on the graphics. The buffers are now 32 MB on devices with 2 GB of RAM or more, and they keep their size when you load a save state.\n\n## Graphics and Metal\n\n**Apple GPU depth fix for the second alpha pass.** (@TellowKrinkle: #1058) On Apple GPUs, a depth workaround was only half applied to draws that need a second alpha pass, which broke those draws instead of fixing them. It is now applied fully, which brings back the ingredient icons on Mana Khemia 2's synthesis cards.\n\n**Second alpha pass runs its alpha test.** (@J1coding) On iOS, that second pass could write internal values into the picture instead of running its destination alpha test. It now runs the test, as the Vulkan, DX12 and OpenGL renderers already did.\n\n**Lower resolution scales are exact.** (@bmdhacks) Below 1x, every game image buffer now gets an exact scaled size. Draws are no longer slightly mis-scaled when the scaled size was not a whole number of pixels.\n\n**Screen edges trimmed when upscaling.** (@bmdhacks) At 2x or higher, one native pixel is trimmed from every edge of the picture to hide stray garbage along the border.\n\n**Texture pack fixes.** (@bmdhacks) Replacement textures that finish loading late no longer linger in memory, and reloading or cancelling packs no longer collides with the loader. Pack textures whose alpha is slightly off the opaque value are treated as opaque when a game alpha-tests for it, which fixes speckles in River King. The pack browser now loads its list only from the ps2ktxpak catalog.\n\n## Games\n\n**Another Century's Episode 3.** (@bmdhacks: #896) It no longer freezes a few seconds into play with a DECI2 Panic error when using the recompiler.\n\n**Stuntman and Driv3r.** (@bmdhacks) Every version now uses Full floating point clamping in its game settings, which fixes the AI drivers leaving their routes.\n\n**Tales of Destiny.** (@bmdhacks) The sky in the opening flight now gets the right fog value. A built-in game fix sets the VU1 clamp mode to Extra for it.\n\n**Game patches updated.** (@J1coding: #1058) The bundled patches now come straight from the latest PCSX2 patches release, published 2026-11-09, with 4,719 patch files.\n\n## Saves, settings and system\n\n**Save states with threaded VU1.** (@bmdhacks: #835) Loading a save state while VU1 runs on its own thread (MTVU) no longer swaps VU1's memory back to what it held before the load.\n\n**Memory card fixes.** (@bmdhacks) A game no longer reports a good save as damaged when its save loading runs ahead of the memory card service. On folder memory cards, several cases where saves could be lost, written to the wrong file or read back blank are fixed, including save files the device would not open for writing. Saving also skips pointless rewrites when nothing has changed.\n\n**JIT starts on more devices.** (@J1coding: #1004) A12 to A14 devices on iOS 26 no longer need to wait for the StikDebug handshake. On Dopamine 2.1 and later, the app asks to be marked as debugged at launch. The app also runs a tiny test routine from JIT memory before relying on it, so a device that can't run its own generated code is caught early instead of crashing in the first game block. Settings shows JIT Off while the interpreter is running, instead of JIT Access Detected.\n\n**Clearer BIOS errors.** (@bmdhacks) A BIOS file that cannot be read, is empty or is not a PS2 BIOS now says so, instead of the generic request for a BIOS. A PlayStation 1 BIOS, such as one copied from a PS3, is named as one and skipped by the BIOS search.\n\n**Enable Cheats stays in sync.** (@J1coding: #1053) Turning on a cheat, importing a cheat file or merging cheat lists now flips the Enable Cheats toggle right away. Before, it stayed off until the next launch.\n\n**Remove Disc Link works again.** (@J1coding: #907) The disc link panel can clear a linked disc again. Before, a linked disc could be changed but never removed.\n\n**Startup and reconnect fixes.** (@J1coding: #1060) Several problems when the app's scene reconnects while a game is running are fixed, including a lost game picture and a boot request that could start the game twice. Startup also reads and writes the settings file more safely, so a settings change can no longer be overwritten by an old copy.\n\n**Launch and DNS crashes.** (@J1coding: #792, #1060) The app now opens on the iPad 6th generation, which crashed at launch on iPadOS 17.7. It is now built for the A10 chip, which also covers the iPad 7th generation. Swiping away an Internal DNS host no longer crashes the app when that row's text field was still selected, and deleted hosts no longer leave an empty entry behind.\n\n## Accuracy\n\n**CPU timing follows a real console.** (@bmdhacks) The emulated CPU now charges time using a model of how the real console issues pairs of instructions, checked against timings measured on a real SCPH-30001 console. Divides, square roots, integer math, register moves, loads and stores now cost what they cost on hardware.\n\n**Rare vector unit cases match the console.** (@bmdhacks: #835) VU1 now behaves like the real thing in branches in delay slots, in code that runs or loads past the end of its memory, after two writes to the same register, and in a read that must wait for a load. An instruction that writes no fields no longer changes registers on the recompiler, and VU0 programs that reach VU1's registers stay correct when saved code is reused.\n\n**Software renderer and image uploads.** (@bmdhacks) The software renderer treats extreme texture coordinate values the way the console does, based on measurements from an SCPH-30001. 4-bit image uploads with an odd width or an odd starting position now land where the console puts them.\n\n## Fixes\n\n**Rare crashes.** (@bmdhacks, @sunshineinabox, @Jessewb786) Fixed rare out-of-range memory reads and writes in USB microphone setup, in-game video decoding and texture pack loading, a buffer wrap bug in multithreaded VU mode, and a crash when a new game started with MTVU on. A game reading an empty VIF1 queue no longer aborts a release build and gets zeroes instead, as on the console. When a game jumps to a bad address, the recompilers now stop with an accurate error.\n\n**Software renderer glitches.** (@bmdhacks) It no longer refills a texture while a queued draw still reads it, which could produce wrong pixels in Call of Duty 2. It also no longer splits a draw across workers when its frame and depth buffers share memory pages.\n\n**Graphics memory leak.** (@bmdhacks) Resetting the graphics draw buffers now frees the old ones, which fixes a leak of about 2.2 MiB on every reset. Very large vertex buffers also fail with a clear error instead of wrapping around.\n\n**Audio fixes.** (@bmdhacks) A rare timing problem between the emulation and audio threads is fixed, and a stray leftover value no longer leaks into the audio of games that put the sound chip in bypass mode.\n\n**Under the hood.** (@J1coding, @TJnotJT) Much of the app code was split into smaller files. Metal reads vertex colour in a newer way, and the file pickers use the current iOS API instead of a deprecated one.\n\n## Thanks\n\nThanks to everyone who contributed to this release: @bmdhacks, @J1coding, @sunshineinabox, @jpolo1224, @pstef, @SPD13, @Jessewb786, @FadedAtlas and @jaypume\n\nFrom upstream PCSX2: @TellowKrinkle\n\nThanks as well to every tester who sent a video, a log or a \"this is broken\".\n\n**Full changelog:** https://github.com/ARMSX2/ARMSX2/compare/iOSv2.6.0...iOSv2.6.1",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/iOSv2.6.1/ARMSX2-iOS-2.6.1.ipa",
-          "size": 41420239,
+          "version": "2.6.1-nightly.20261125.2101",
+          "date": "2026-11-25T21:31:21Z",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- COP2: a VU0 sync runs VU0 to the EE's clock, never past it\n- iOS: bump to 2.6.1\n- Android: compile the GS shaders and the GameDB into the core\n- Embedded resources: the compiled-in copy wins over the resources folder\n- iOS: L3 and R3 buttons in the pad layout\n- iOS: move the D-pad and face buttons as one in the pad editor\n- iOS: drop the old pad layout editor\n- iOS: floating sticks in the pad layout\n- iOS: touch pad editor with drop cards, controller and VoiceOver\n- iOS: per-class pad layouts with opacity and a book slot\n- Android: offer our Turnip pack on the Adreno 8xx parts its device table lists\n- Adreno 8xx on Turnip takes the declared feedback loop with the per-draw barriers\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261124...d4fe08faebcb977da891b20477a3f8b7eb9ee531",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261125/ARMSX2-nightly-20261125-d4fe08faeb-iOS-arm64.ipa",
+          "size": 41389234,
           "minOSVersion": "17.0"
         }
       ],
-      "version": "2.6.1",
-      "versionDate": "2026-11-25T19:03:43Z",
-      "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/iOSv2.6.1/ARMSX2-iOS-2.6.1.ipa",
-      "size": 41420239,
-      "versionDescription": "Everything below is compared with 2.6.0.\n\n## New\n\n**Report a Problem.** (@J1coding: #1032) Settings has a new Diagnostics page and the pause menu has a Report a Problem row. They bundle recent logs, settings, crash files, a photo and the paused frame into one report, with sensitive details redacted. After a crash, a freeze or a failed start, the next launch asks once whether you want to send one.\n\n**Automatic Performance Tuning.** (@bmdhacks) A new switch in the emulator settings tries lower resolution, blending accuracy and other options on its own when a game runs slow. It keeps what helps and tells you on screen. It can also lower the emulated CPU clock when the device can't keep up. It is off by default.\n\n**Rebuilt pad layout editor.** (@J1coding: #1065) The old editor is gone, and every entry point now opens the new one: Settings > Virtual Pad > Edit Layout, the pause menu, Per-Game Settings > Pad and the library's game menu. It works with a controller and VoiceOver. You can move, resize and fade pad pieces from 10 percent to full opacity, including the whole D-pad or face button cluster as one piece.\n\n**Floating sticks and L3/R3 in layouts.** (@J1coding: #1065) Each stick can float or stay put, overriding the global Dynamic Thumbsticks setting, and can have its own touch zone. L3 and R3 buttons can be shown, placed and sized like Select and Start. They start hidden, so your existing layouts play as before.\n\n**iPhone Duo support.** (@J1coding) The pause card and in-game panels now lay themselves out around the hinge and fold. Folding or unfolding with the pause card open keeps the item your controller had selected instead of jumping back to Resume. The on-screen pad is refit to the shorter portrait screens, OrbitKeys sizes its keys by window size so the inner screen no longer gets phone-sized keys, and the library, pad editor and menus no longer flip between portrait and landscape when the on-screen keyboard shrinks the window.\n\n## Controls and menus\n\n**Held keys keep moving.** (@J1coding: #1060) Holding an arrow key on a keyboard now keeps moving through menus the way a held D-pad does. In the Use Controller Navigation? alert, Return and space press the highlighted button.\n\n**Haptic Feedback follows the setting.** (@J1coding: #907, #1040, #1053) Turning it off in the middle of a game now stops the phone rumble at the next rumble change, instead of at the next game. The switch now also covers the iPhone game rumble, which ignored it before.\n\n**Hidden pad stays hidden.** (@J1coding: #1002) A virtual pad you hid stays hidden after you open and close the menu.\n\n**Speed shortcut keeps its place.** (@J1coding: #909, #1002) After a trip to the menu, the speed shortcut keeps stepping from the speed the game is really running at.\n\n**Game Library fixes.** (@J1coding: #1002) Renamed games stay in their sorted place when you favorite or unfavorite them. A long press on a card no longer sometimes boots the game after a rotation. The library also decides portrait or landscape in one place, so card settings, layout and the launch animation agree.\n\n**Right-to-left and VoiceOver.** (@J1coding) In languages such as Arabic, the controller focus ring is no longer drawn mirrored away from the control it belongs to. There are also small VoiceOver and layout fixes on every device.\n\n**Version opens About.** (@J1coding: #1002) The Version row in the Settings list now opens the About page, the same way Licenses and Help open their pages.\n\n## Speed\n\n**New VU1 compiler, on by default.** (@bmdhacks) A new whole-program compiler for the PS2's vector unit 1 now runs on top of the existing one. It builds its code on a background thread and falls back to the old compiler when it has to. Compiled code is saved per game and kept in memory, so slow storage no longer stalls save state loads or quitting, and games that move their routines around in memory no longer make it compile the same routine over and over. Turning the compiler off clears the code it saved.\n\n**Faster vector unit code.** (@bmdhacks: #795, #827, #835) Many small improvements to the recompiled vector unit code and its sync with the main CPU do the same work with fewer instructions. Jump tables for vector unit code now only use memory for the parts a game actually fills in.\n\n**Faster game code.** (@bmdhacks, @pstef, @jaypume: #827, #918) Loads and stores in recompiled game code take fewer CPU instructions. Multiplies and divides by constants, multiply-add steps and pairs of shifts compile to fewer instructions, and the main CPU does less work on event checks and system calls. Code for the console's I/O processor is compiled more efficiently too. New code also compiles with fewer stalls.\n\n**Less work per draw.** (@bmdhacks, @sunshineinabox) The graphics thread spends less time on palettes and texture lookups, draws reuse the setup of recent similar draws, triangle strips and sprite pairs are processed in bulk, and repeated copy draws are skipped once they have been recorded. Burnout 3, Baldur's Gate: Dark Alliance, MotoGP, Sly 3 and Spider-Man 3 all benefit.\n\n**Fewer GPU waits.** (@bmdhacks, @sunshineinabox) Games that read the screen back to the CPU, such as Metal Gear Solid 3, SOCOM II and The Punisher, wait less. Several reads now share one trip to the GPU and results are written back a block at a time. Elemental Gelade's depth buffer move stays on the GPU, and draws that hold back alpha bits read their target less often.\n\n**Faster software renderer.** (@bmdhacks) It copies sprites into 16-bit and 32-bit frames straight from memory, which helps sprite-heavy games such as Spider-Man 3 and Stuntman. It also builds only the colour and fog table entries each row needs.\n\n**Faster sound.** (@bmdhacks, @sunshineinabox) Time stretching and surround expansion run on their own thread, and the sound chip mixer does less work for every voice and sample, using the CPU's vector instructions for interpolation and reverb. Stopping a sound stream no longer waits for queued audio.\n\n**Faster movies and texture packs.** (@sunshineinabox) In-game video decoding is quicker, and texture packs decode faster: BC7 textures use vector instructions and JPEG textures decode straight to RGBA.\n\n**Bigger image upload buffers.** (@sunshineinabox) Large image uploads used to fill a 9 MB buffer and make the CPU wait on the graphics. The buffers are now 32 MB on devices with 2 GB of RAM or more, and they keep their size when you load a save state.\n\n## Graphics and Metal\n\n**Apple GPU depth fix for the second alpha pass.** (@TellowKrinkle: #1058) On Apple GPUs, a depth workaround was only half applied to draws that need a second alpha pass, which broke those draws instead of fixing them. It is now applied fully, which brings back the ingredient icons on Mana Khemia 2's synthesis cards.\n\n**Second alpha pass runs its alpha test.** (@J1coding) On iOS, that second pass could write internal values into the picture instead of running its destination alpha test. It now runs the test, as the Vulkan, DX12 and OpenGL renderers already did.\n\n**Lower resolution scales are exact.** (@bmdhacks) Below 1x, every game image buffer now gets an exact scaled size. Draws are no longer slightly mis-scaled when the scaled size was not a whole number of pixels.\n\n**Screen edges trimmed when upscaling.** (@bmdhacks) At 2x or higher, one native pixel is trimmed from every edge of the picture to hide stray garbage along the border.\n\n**Texture pack fixes.** (@bmdhacks) Replacement textures that finish loading late no longer linger in memory, and reloading or cancelling packs no longer collides with the loader. Pack textures whose alpha is slightly off the opaque value are treated as opaque when a game alpha-tests for it, which fixes speckles in River King. The pack browser now loads its list only from the ps2ktxpak catalog.\n\n## Games\n\n**Another Century's Episode 3.** (@bmdhacks: #896) It no longer freezes a few seconds into play with a DECI2 Panic error when using the recompiler.\n\n**Stuntman and Driv3r.** (@bmdhacks) Every version now uses Full floating point clamping in its game settings, which fixes the AI drivers leaving their routes.\n\n**Tales of Destiny.** (@bmdhacks) The sky in the opening flight now gets the right fog value. A built-in game fix sets the VU1 clamp mode to Extra for it.\n\n**Game patches updated.** (@J1coding: #1058) The bundled patches now come straight from the latest PCSX2 patches release, published 2026-11-09, with 4,719 patch files.\n\n## Saves, settings and system\n\n**Save states with threaded VU1.** (@bmdhacks: #835) Loading a save state while VU1 runs on its own thread (MTVU) no longer swaps VU1's memory back to what it held before the load.\n\n**Memory card fixes.** (@bmdhacks) A game no longer reports a good save as damaged when its save loading runs ahead of the memory card service. On folder memory cards, several cases where saves could be lost, written to the wrong file or read back blank are fixed, including save files the device would not open for writing. Saving also skips pointless rewrites when nothing has changed.\n\n**JIT starts on more devices.** (@J1coding: #1004) A12 to A14 devices on iOS 26 no longer need to wait for the StikDebug handshake. On Dopamine 2.1 and later, the app asks to be marked as debugged at launch. The app also runs a tiny test routine from JIT memory before relying on it, so a device that can't run its own generated code is caught early instead of crashing in the first game block. Settings shows JIT Off while the interpreter is running, instead of JIT Access Detected.\n\n**Clearer BIOS errors.** (@bmdhacks) A BIOS file that cannot be read, is empty or is not a PS2 BIOS now says so, instead of the generic request for a BIOS. A PlayStation 1 BIOS, such as one copied from a PS3, is named as one and skipped by the BIOS search.\n\n**Enable Cheats stays in sync.** (@J1coding: #1053) Turning on a cheat, importing a cheat file or merging cheat lists now flips the Enable Cheats toggle right away. Before, it stayed off until the next launch.\n\n**Remove Disc Link works again.** (@J1coding: #907) The disc link panel can clear a linked disc again. Before, a linked disc could be changed but never removed.\n\n**Startup and reconnect fixes.** (@J1coding: #1060) Several problems when the app's scene reconnects while a game is running are fixed, including a lost game picture and a boot request that could start the game twice. Startup also reads and writes the settings file more safely, so a settings change can no longer be overwritten by an old copy.\n\n**Launch and DNS crashes.** (@J1coding: #792, #1060) The app now opens on the iPad 6th generation, which crashed at launch on iPadOS 17.7. It is now built for the A10 chip, which also covers the iPad 7th generation. Swiping away an Internal DNS host no longer crashes the app when that row's text field was still selected, and deleted hosts no longer leave an empty entry behind.\n\n## Accuracy\n\n**CPU timing follows a real console.** (@bmdhacks) The emulated CPU now charges time using a model of how the real console issues pairs of instructions, checked against timings measured on a real SCPH-30001 console. Divides, square roots, integer math, register moves, loads and stores now cost what they cost on hardware.\n\n**Rare vector unit cases match the console.** (@bmdhacks: #835) VU1 now behaves like the real thing in branches in delay slots, in code that runs or loads past the end of its memory, after two writes to the same register, and in a read that must wait for a load. An instruction that writes no fields no longer changes registers on the recompiler, and VU0 programs that reach VU1's registers stay correct when saved code is reused.\n\n**Software renderer and image uploads.** (@bmdhacks) The software renderer treats extreme texture coordinate values the way the console does, based on measurements from an SCPH-30001. 4-bit image uploads with an odd width or an odd starting position now land where the console puts them.\n\n## Fixes\n\n**Rare crashes.** (@bmdhacks, @sunshineinabox, @Jessewb786) Fixed rare out-of-range memory reads and writes in USB microphone setup, in-game video decoding and texture pack loading, a buffer wrap bug in multithreaded VU mode, and a crash when a new game started with MTVU on. A game reading an empty VIF1 queue no longer aborts a release build and gets zeroes instead, as on the console. When a game jumps to a bad address, the recompilers now stop with an accurate error.\n\n**Software renderer glitches.** (@bmdhacks) It no longer refills a texture while a queued draw still reads it, which could produce wrong pixels in Call of Duty 2. It also no longer splits a draw across workers when its frame and depth buffers share memory pages.\n\n**Graphics memory leak.** (@bmdhacks) Resetting the graphics draw buffers now frees the old ones, which fixes a leak of about 2.2 MiB on every reset. Very large vertex buffers also fail with a clear error instead of wrapping around.\n\n**Audio fixes.** (@bmdhacks) A rare timing problem between the emulation and audio threads is fixed, and a stray leftover value no longer leaks into the audio of games that put the sound chip in bypass mode.\n\n**Under the hood.** (@J1coding, @TJnotJT) Much of the app code was split into smaller files. Metal reads vertex colour in a newer way, and the file pickers use the current iOS API instead of a deprecated one.\n\n## Thanks\n\nThanks to everyone who contributed to this release: @bmdhacks, @J1coding, @sunshineinabox, @jpolo1224, @pstef, @SPD13, @Jessewb786, @FadedAtlas and @jaypume\n\nFrom upstream PCSX2: @TellowKrinkle\n\nThanks as well to every tester who sent a video, a log or a \"this is broken\".\n\n**Full changelog:** https://github.com/ARMSX2/ARMSX2/compare/iOSv2.6.0...iOSv2.6.1",
+      "version": "2.6.1-nightly.20261125.2101",
+      "versionDate": "2026-11-25T21:31:21Z",
+      "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261125/ARMSX2-nightly-20261125-d4fe08faeb-iOS-arm64.ipa",
+      "size": 41389234,
+      "versionDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- COP2: a VU0 sync runs VU0 to the EE's clock, never past it\n- iOS: bump to 2.6.1\n- Android: compile the GS shaders and the GameDB into the core\n- Embedded resources: the compiled-in copy wins over the resources folder\n- iOS: L3 and R3 buttons in the pad layout\n- iOS: move the D-pad and face buttons as one in the pad editor\n- iOS: drop the old pad layout editor\n- iOS: floating sticks in the pad layout\n- iOS: touch pad editor with drop cards, controller and VoiceOver\n- iOS: per-class pad layouts with opacity and a book slot\n- Android: offer our Turnip pack on the Adreno 8xx parts its device table lists\n- Adreno 8xx on Turnip takes the declared feedback loop with the per-draw barriers\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261124...d4fe08faebcb977da891b20477a3f8b7eb9ee531",
       "minOSVersion": "17.0"
     },
     {
@@ -495,6 +523,39 @@
       "minOSVersion": "15.0"
     },
     {
+      "name": "Camlo",
+      "bundleIdentifier": "com.kianuni.Camlo",
+      "developerName": "Kianuni",
+      "subtitle": "开幕 · 零门槛「滑动解锁变身 + 动态锁屏」壁纸工坊",
+      "localizedDescription": "Camlo（开幕）是一款零门槛 iOS / iPadOS 原生 Core Animation 动态与滑动变身锁屏制作工坊：120Hz 实时试穿、陀螺仪 3D 裸眼视差、昼夜双生壁纸、AI 主体抠图遮挡时钟、视频/实况抽帧无缝循环，并支持免电脑一键直写锁屏。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/rembrandt_cellist_reverie.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/anime_ink_sketch_bloom.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/anime_cyber_visor_protocol.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/vangogh_cypress_wheatfield.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/guoxi_early_spring_jade_mist.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/saturn_equinox_eclipse.webp"
+      ],
+      "tintColor": "#6B4EFF",
+      "versions": [
+        {
+          "version": "1.3.4",
+          "date": "2026-11-20T07:44:48Z",
+          "localizedDescription": "## Camlo v1.3.4 (Build 27)\n\n### 彻底修复 iOS 真机锁屏景深破框不触发 (#7, #3)\n- **定位并满足 `WallpaperKit` 原生景深白名单校验**：通过逆向 iOS `WallpaperKit.framework` (`supportsDepthEffect`)，确认系统会在切换真机锁屏前强制检查路径中是否包含 `Clownfish` 标记（`ParameterizedCA` 检查 `wallpaper.ca` 所在 `.wallpaper` 路径；`LayeredAnimation` 检查 `floatingAnimationFileNameKey` 指向的 `Floating.ca` 路径）；若不满足，系统即记录 `Depth not supported, collapsing floating view into foreground view` 并将前景层降级压到系统时间之后（导致在 Camlo App 内能遮挡 `09:41`，回到系统真机锁屏却总是时间压人物）。\n- **双引擎与历史壁纸自动原地自愈**：现已全面升级 3D `ParameterizedCA`（`7920.Camlo_Clownfish_3D-...wallpaper`）与滑动变身/实况 `LayeredAnimation`（`7400.Clownfish_WWDC_2022-...wallpaper` / `7400.WWDC_2022_Clownfish_Floating-...ca`）；**已保存在金库或外部导入的旧版 `.tendies` 壁纸**在升级至 `v1.3.4` 后会自动原地自愈迁移，无需重新创作。\n\n### 重塑 3D 陀螺仪 (`ParameterizedCA`) 立体视差与消重影 (#3)\n- **消除主体背后「双重轮廓重影」**：将背景 (`BG`) 与前景抠图 (`FG`) 的静止超采样倍率对齐为严格 `1:1`（`1.065x`），彻底解决旧版 `1.104x` 与 `1.052x` 尺寸不一致导致静止或晃动时人物头部、剑柄外侧露出一圈较大残影的问题。\n- **自动背景遮挡补全 (Occlusion Inpainting)**：在编译 3D 陀螺仪壁纸及金库自愈旧包时，自动对被前景抠图遮住的背景区域执行多尺度金字塔与水平扫线上下文补全，晃动手机错位时背后露出自然衔接的天空/云海/背景纹理，不再出现克隆人影。\n- **增加 `sublayerTransform` 3D 透视与立体倾斜**：收窄合理平移幅度并加入 `transform.rotation.x` / `transform.rotation.y` 空间倾角变换，还原接近原生的立体视差体验。\n- **云端全部 76 套官方 `.tendies` 同步升级**：涵盖「次元 3D」「海岸海报 3D」「iPhone Duo」「馆藏名画」共 76 套官方云端包已全部重新编译并通过 `CAPackage` 与 SHA-256 校验。\n\n---\n\n### Fix On-Device Lock Screen Clock-Depth (#7, #3)\n- **Satisfies `WallpaperKit` `Clownfish` Depth Gate**: Disassembling `WallpaperKit.framework` (`supportsDepthEffect`) confirmed that iOS collapses `FLOATING` behind the system clock (`\"Depth not supported, collapsing floating view into foreground view\"`) unless `\"Clownfish\"` appears in the `ParameterizedCA` bundle path or `LayeredAnimation` `Floating.ca` path. Both Camlo compilers (`7920.Camlo_Clownfish_3D-...wallpaper` & `7400.WWDC_2022_Clownfish_Floating-...ca`), all 76 cloud `.tendies` packs, and automatic in-place Vault/import self-healing now conform cleanly.\n\n### Overhaul 3D Gyroscope (`ParameterizedCA`) Spatial Depth & Ghosting Fix (#3)\n- **Exact 1:1 Rest Registration (`1.065x`)**: Aligns `Camlo_BG_Overscan` and `Camlo_FG_Overscan` scale identically so subjects register pixel-for-pixel at neutral rest.\n- **Exterior-Inward Background Occlusion Inpainting**: Automatically inpaints the occluded region behind `cutout_lock.png` / `cutout_unlock.png` in background JPEGs so tilting reveals continuous background scenery instead of a duplicated ghost silhouette.\n- **True 3D Perspective Tilt**: Adds `sublayerTransform` perspective projection (`m34 = -0.0010`), matched `zPosition=\"0\"` parallax planes, and subtle `transform.rotation.x/y` angular tilt alongside tight balanced translation.\n\n> ⚠️ **iOS Compatibility Reminder**: On-device Computer-Free Direct Write supports **iOS / iPadOS 26.0 – 27.3 beta 1** (Apple patched `worse_query` in `27.3 beta 2`). Creation, 120Hz preview, and `.tendies` export continue to work on all versions.",
+          "downloadURL": "https://github.com/Kianuni/Camlo/releases/download/v1.3.4/Camlo_v1.3.4_Bilingual.ipa",
+          "size": 9563095,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "version": "1.3.4",
+      "versionDate": "2026-11-20T07:44:48Z",
+      "downloadURL": "https://github.com/Kianuni/Camlo/releases/download/v1.3.4/Camlo_v1.3.4_Bilingual.ipa",
+      "size": 9563095,
+      "versionDescription": "## Camlo v1.3.4 (Build 27)\n\n### 彻底修复 iOS 真机锁屏景深破框不触发 (#7, #3)\n- **定位并满足 `WallpaperKit` 原生景深白名单校验**：通过逆向 iOS `WallpaperKit.framework` (`supportsDepthEffect`)，确认系统会在切换真机锁屏前强制检查路径中是否包含 `Clownfish` 标记（`ParameterizedCA` 检查 `wallpaper.ca` 所在 `.wallpaper` 路径；`LayeredAnimation` 检查 `floatingAnimationFileNameKey` 指向的 `Floating.ca` 路径）；若不满足，系统即记录 `Depth not supported, collapsing floating view into foreground view` 并将前景层降级压到系统时间之后（导致在 Camlo App 内能遮挡 `09:41`，回到系统真机锁屏却总是时间压人物）。\n- **双引擎与历史壁纸自动原地自愈**：现已全面升级 3D `ParameterizedCA`（`7920.Camlo_Clownfish_3D-...wallpaper`）与滑动变身/实况 `LayeredAnimation`（`7400.Clownfish_WWDC_2022-...wallpaper` / `7400.WWDC_2022_Clownfish_Floating-...ca`）；**已保存在金库或外部导入的旧版 `.tendies` 壁纸**在升级至 `v1.3.4` 后会自动原地自愈迁移，无需重新创作。\n\n### 重塑 3D 陀螺仪 (`ParameterizedCA`) 立体视差与消重影 (#3)\n- **消除主体背后「双重轮廓重影」**：将背景 (`BG`) 与前景抠图 (`FG`) 的静止超采样倍率对齐为严格 `1:1`（`1.065x`），彻底解决旧版 `1.104x` 与 `1.052x` 尺寸不一致导致静止或晃动时人物头部、剑柄外侧露出一圈较大残影的问题。\n- **自动背景遮挡补全 (Occlusion Inpainting)**：在编译 3D 陀螺仪壁纸及金库自愈旧包时，自动对被前景抠图遮住的背景区域执行多尺度金字塔与水平扫线上下文补全，晃动手机错位时背后露出自然衔接的天空/云海/背景纹理，不再出现克隆人影。\n- **增加 `sublayerTransform` 3D 透视与立体倾斜**：收窄合理平移幅度并加入 `transform.rotation.x` / `transform.rotation.y` 空间倾角变换，还原接近原生的立体视差体验。\n- **云端全部 76 套官方 `.tendies` 同步升级**：涵盖「次元 3D」「海岸海报 3D」「iPhone Duo」「馆藏名画」共 76 套官方云端包已全部重新编译并通过 `CAPackage` 与 SHA-256 校验。\n\n---\n\n### Fix On-Device Lock Screen Clock-Depth (#7, #3)\n- **Satisfies `WallpaperKit` `Clownfish` Depth Gate**: Disassembling `WallpaperKit.framework` (`supportsDepthEffect`) confirmed that iOS collapses `FLOATING` behind the system clock (`\"Depth not supported, collapsing floating view into foreground view\"`) unless `\"Clownfish\"` appears in the `ParameterizedCA` bundle path or `LayeredAnimation` `Floating.ca` path. Both Camlo compilers (`7920.Camlo_Clownfish_3D-...wallpaper` & `7400.WWDC_2022_Clownfish_Floating-...ca`), all 76 cloud `.tendies` packs, and automatic in-place Vault/import self-healing now conform cleanly.\n\n### Overhaul 3D Gyroscope (`ParameterizedCA`) Spatial Depth & Ghosting Fix (#3)\n- **Exact 1:1 Rest Registration (`1.065x`)**: Aligns `Camlo_BG_Overscan` and `Camlo_FG_Overscan` scale identically so subjects register pixel-for-pixel at neutral rest.\n- **Exterior-Inward Background Occlusion Inpainting**: Automatically inpaints the occluded region behind `cutout_lock.png` / `cutout_unlock.png` in background JPEGs so tilting reveals continuous background scenery instead of a duplicated ghost silhouette.\n- **True 3D Perspective Tilt**: Adds `sublayerTransform` perspective projection (`m34 = -0.0010`), matched `zPosition=\"0\"` parallax planes, and subtle `transform.rotation.x/y` angular tilt alongside tight balanced translation.\n\n> ⚠️ **iOS Compatibility Reminder**: On-device Computer-Free Direct Write supports **iOS / iPadOS 26.0 – 27.3 beta 1** (Apple patched `worse_query` in `27.3 beta 2`). Creation, 120Hz preview, and `.tendies` export continue to work on all versions.",
+      "minOSVersion": "26.0"
+    },
+    {
       "name": "Chance",
       "bundleIdentifier": "com.moffatman.chan",
       "developerName": "Callum Moffat",
@@ -521,6 +582,35 @@
       "size": 32818095,
       "versionDescription": "**You will not be able to downgrade from this version due to changes in the saved database format. Please backup before upgrading if you want to be able to downgrade**\r\n\r\n---\r\n\r\n## New Features\r\n\r\n- iPhone Duo interface\r\n  - Sidebar aligned with iOS standard\r\n  - Status bar handling\r\n  - New compact sidebar layout for different functions\r\n  - Swipe left/right at bottom of screen to switch tabs even with sidebar layout\r\n- AyaseQuart archive support\r\n- Rewrite of tree comment tracking\r\n  - For \"new posts inserted at bottom\" mode (default)\r\n  - Goal is that posts are never inserted into existing/scrolled-past trees\r\n  - Add the parent as a dimmed context in the inserted subtrees\r\n- Customizable filter highlight color\r\n  - Matched text is highlighted specifically\r\n- Text highlighting combines across multiple sources\r\n\r\n## General Improvements\r\n\r\n- Added video gestures and controls to soundposts\r\n- Better handling of Reddit login firewall\r\n  - Added alternative API to /morechildren\r\n- Added haptic feedback in a lot of places\r\n- Tweaks to the luck algorithm\r\n- Show usernames as Reddit quotelinks instead of identifiers (not relevant)\r\n- Long-press \"#\" button in search page to open a board/thread/comment by URL\r\n- Use alternative FoolFuuka search page to bypass server-side block\r\n- Rewrite archive handling\r\n  - Goal is that thread doesn't get stuck in archived mode\r\n- Optimized new tab board picker\r\n  - If closed without picking a board, the new tab will be closed too\r\n  - Appears instantly without flash of empty catalog\r\n- Added a long-press menu to cross-thread quotelinks\r\n- Drag to reorder saved threads in drawer (when sorting by order added)\r\n\r\n## Tweaks\r\n\r\n- Board switcher optimizations\r\n- Smarter selection of next tab after closing a tab\r\n- Format boards according to site in error messages\r\n- Optimized xenforo-based forum loading performance\r\n- Hero animation from rich link thumbnails\r\n- \"hn\" shortcut for Hacker News in board switcher\r\n- Optimized shorter thread indicator menu error messages\r\n- Don't insert (OP) quotelink on top level Reddit comments\r\n- Try to preserve Reddit title when thread is deleted\r\n- Rewrote search query pagination interface\r\n- Centered active thread in catalog instead of aligning to bottom\r\n- New style for selected threads to match tabs\r\n- Better support for cyclic/infinite threads on dvach and 8chan\r\n- Highlight currently selected board in board switcher\r\n\r\n## Bugfixes\r\n\r\n- Scrolling to top when tapping buttons at top of screen (iPad, iPhone Duo)\r\n- Timeout when trying to register with Firebase notifications\r\n- Gray screen flash in captcha popup\r\n- False-positive compatibility error due to cached GREASE TLS algorithms\r\n- Broken videos when swiping quickly on Reddit\r\n- Some boards on 8chan tried to post 5 images per post instead of 3\r\n- Potential fixes for \"App not responding\" on Android\r\n- (Dead) seen in quotelinks in search results\r\n- (OP) not seen in quotelink search results\r\n- Try to avoid stale site data when files per post changes\r\n- Newly discovered pages were not marked as unread\r\n- Missing handling for loading a forum post from an unloaded page\r\n- Attachment preloading errors popped up for background threads\r\n- Reloading threads could get stuck if switching tab during load\r\n- Post scroll position was not optimal when loading an earlier forum page\r\n- Poor handling of non-existent subreddits\r\n- Cancelling one http/2 request could break the others on the same connection\r\n- Reddit crossposts with quotes had broken OPs\r\n- Cloudflare could popup from reply box image suggestion requests\r\n- Edited posts not properly recognized as changed\r\n- Reddit threads could be come corrupted on boards with very high identifier values\r\n- Error loading reddit children could cause an improper alert popup\r\n- Replies count/button not shown in split tree scenario\r\n- Transient message popups had no height cap\r\n- Thread auto-update would try to extend deep comment chains\r\n  - Since this is now heavily restricted by Reddit, just refresh the thread root\r\n- new/unseen label always shown on unloaded comments on Reddit\r\n- Post highlighting transitioned at end of refresh instead of at beginning\r\n- Comment loading errors were not dismissible by tapping in the background\r\n- Posting on holotower gave an error message since PHP update\r\n- gelbooru image urls could not be loaded due to their hotlink protection\r\n- Reddit username /u/ prefix handling was not consistent\r\n- Non-favourited subreddits would disappear after 3 days\r\n- Many search query fields would not enable the search button when changing them\r\n- OP post always grew in height on load when discovering how many replies it had\r\n- Long search filters got cut off in the search history\r\n- Thread had to reload when switching between one/two pane layout\r\n- Rich links could get cut off when width was limited\r\n- QUIC and HTTP/3 crash fixes\r\n- Poor handling of some weird dvach sticky threads\r\n- Precaching attempted to download deleted files\r\n- Reordering watched threads from drawer broke in reverse-sort order",
       "minOSVersion": "15.0"
+    },
+    {
+      "name": "cilicili",
+      "bundleIdentifier": "com.rayc.cilicili",
+      "developerName": "Rone89",
+      "subtitle": "使用 SwiftUI 开发的哔哩哔哩第三方客户端",
+      "localizedDescription": "使用 SwiftUI 开发的第三方 iOS 客户端实验项目，重点探索更轻量的 B 站浏览、动态、视频播放和弹幕体验。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/play.webp"
+      ],
+      "tintColor": "#F06090",
+      "versions": [
+        {
+          "version": "1.1.8",
+          "date": "2026-11-23T17:50:55Z",
+          "localizedDescription": "## v1.1.8 更新内容\n\n### ✨ 新增功能与正式转正\n- **大屏自适应布局正式转正（iPad / iPhone Duo）**：\n  - 宽屏、iPad、iPhone Duo 展开态及分屏窗口全面启用自适应多栏网格、自适应侧边/底部导航、双栏视频详情页与双栏直播间，并移除实验室开关固化为正式默认体验。\n  - 折叠态 iPhone Duo 适配左侧 9:16 主内容区与右侧竖向功能栏，弹窗严格限定在内容区内不遮挡侧边栏。\n- **动态页新增多栏布局与纯文本引用卡排版**：\n  - 支持**列表**、**瀑布流**、**16:9 等高网格**三种布局自由切换，可在动态页顶部菜单或设置页随时调整。\n  - 纯文本短动态按字数自动阶梯放大并居中排布，搭配极淡引号角标与柔和微渐变底纹，消除短句卡片留白空洞感。\n- **播放器长按滑动调速与上滑锁定**：\n  - 长按默认触发 `1.5x` 倍速，左右滑动可丝滑切换档位（`1.25x / 1.5x / 2.0x`），上滑锁定持续倍速播放；点按锁定胶囊即可恢复原速且不唤醒播放控件。\n- **内容过滤新增充电专属屏蔽**：\n  - 支持在过滤设置中按需开启屏蔽首页推荐与动态流中的充电专属及提前看视频（默认关闭）。\n- **搜索与「我的」页交互升级**：\n  - 搜索页支持原生 TabBar 形态切换与宽屏多栏发现/结果网格；「我的」页内嵌原生分组搜索栏。\n\n### 🎨 界面与交互优化\n- **视频详情页 UP 主关注角标优化**：移除头像外圈描边，改为右下角带背景镂空环的微角标（未关注为主题色 `+`，已关注平滑切换为克制的 `✓`）。\n- **卡片视觉更轻盈**：首页有边框自适应布局与动态页瀑布流/等高网格卡片统一去除厚重阴影，并调低描边不透明度（浅色 `0.06` / 深色 `0.10`）。\n- **根 TabBar 过渡与内嵌弹窗打磨**：\n  - 修复详情页返回时根 TabBar 闪现及搜索 Tab 对接异常。\n  - 展开态竖屏与双栏分屏下的分P、合集、分集与评论回复弹窗采用原生 Liquid Glass 内嵌卡片，弹窗弹出时自动隐藏底部工具栏并在关闭后即时恢复页面滚动。\n\n### 🐛 问题修复\n- 修复动态页下拉刷新偶发被取消或阻塞的问题。\n- 修复评论楼中楼回复取消加载后状态卡死、再次进入无法自动重试的问题。\n- 修复外部深链跳转用户主页路由、多账号切换及部分搜索筛选按钮在深浅模式下的文字反色问题。\n\n### 📦 未签名 IPA 信息\n- **Bundle ID**：`com.rayc.cilicili`\n- **版本**：`1.1.8 (233)`\n- **SHA-256**：`03109c17f6a16eee9d3ec175059ec917c78c4a14d7290bcd787f52de227f4434`",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v1.1.8/bili-release-unsigned.ipa",
+          "size": 25470044,
+          "minOSVersion": "26.1"
+        }
+      ],
+      "version": "1.1.8",
+      "versionDate": "2026-11-23T17:50:55Z",
+      "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v1.1.8/bili-release-unsigned.ipa",
+      "size": 25470044,
+      "versionDescription": "## v1.1.8 更新内容\n\n### ✨ 新增功能与正式转正\n- **大屏自适应布局正式转正（iPad / iPhone Duo）**：\n  - 宽屏、iPad、iPhone Duo 展开态及分屏窗口全面启用自适应多栏网格、自适应侧边/底部导航、双栏视频详情页与双栏直播间，并移除实验室开关固化为正式默认体验。\n  - 折叠态 iPhone Duo 适配左侧 9:16 主内容区与右侧竖向功能栏，弹窗严格限定在内容区内不遮挡侧边栏。\n- **动态页新增多栏布局与纯文本引用卡排版**：\n  - 支持**列表**、**瀑布流**、**16:9 等高网格**三种布局自由切换，可在动态页顶部菜单或设置页随时调整。\n  - 纯文本短动态按字数自动阶梯放大并居中排布，搭配极淡引号角标与柔和微渐变底纹，消除短句卡片留白空洞感。\n- **播放器长按滑动调速与上滑锁定**：\n  - 长按默认触发 `1.5x` 倍速，左右滑动可丝滑切换档位（`1.25x / 1.5x / 2.0x`），上滑锁定持续倍速播放；点按锁定胶囊即可恢复原速且不唤醒播放控件。\n- **内容过滤新增充电专属屏蔽**：\n  - 支持在过滤设置中按需开启屏蔽首页推荐与动态流中的充电专属及提前看视频（默认关闭）。\n- **搜索与「我的」页交互升级**：\n  - 搜索页支持原生 TabBar 形态切换与宽屏多栏发现/结果网格；「我的」页内嵌原生分组搜索栏。\n\n### 🎨 界面与交互优化\n- **视频详情页 UP 主关注角标优化**：移除头像外圈描边，改为右下角带背景镂空环的微角标（未关注为主题色 `+`，已关注平滑切换为克制的 `✓`）。\n- **卡片视觉更轻盈**：首页有边框自适应布局与动态页瀑布流/等高网格卡片统一去除厚重阴影，并调低描边不透明度（浅色 `0.06` / 深色 `0.10`）。\n- **根 TabBar 过渡与内嵌弹窗打磨**：\n  - 修复详情页返回时根 TabBar 闪现及搜索 Tab 对接异常。\n  - 展开态竖屏与双栏分屏下的分P、合集、分集与评论回复弹窗采用原生 Liquid Glass 内嵌卡片，弹窗弹出时自动隐藏底部工具栏并在关闭后即时恢复页面滚动。\n\n### 🐛 问题修复\n- 修复动态页下拉刷新偶发被取消或阻塞的问题。\n- 修复评论楼中楼回复取消加载后状态卡死、再次进入无法自动重试的问题。\n- 修复外部深链跳转用户主页路由、多账号切换及部分搜索筛选按钮在深浅模式下的文字反色问题。\n\n### 📦 未签名 IPA 信息\n- **Bundle ID**：`com.rayc.cilicili`\n- **版本**：`1.1.8 (233)`\n- **SHA-256**：`03109c17f6a16eee9d3ec175059ec917c78c4a14d7290bcd787f52de227f4434`",
+      "minOSVersion": "26.1"
     },
     {
       "name": "Cloudn",
@@ -551,6 +641,36 @@
       "size": 9034290,
       "versionDescription": "# Cloudn 1.4.2\n\n这一版新增 SideStore / AltStore 侧载软件源支持，修复 Instagram 网页登录点「完成」卡住的问题，并带来多项稳定性、解析与性能优化。\n\n## 新增与改进\n\n- **SideStore / AltStore 软件源**：新增 [altstore.json](https://raw.githubusercontent.com/mengangs/Cloudn/main/altstore.json) 订阅源并在发版时自动更新；在「设置 › 更新 › 添加侧载软件源」中可一键添加到 SideStore / AltStore 或复制源地址。\n- **Instagram 网页登录修复**：支持从 `sessionid` 提取用户 ID 并补全 `ds_user_id`，实时合并页面 `document.cookie`，放宽非登录页重定向时的校验误判，并在未检测到登录态或校验失败时弹出明确提示。\n- **并发与稳定性优化**：加强下载与解析任务防重入保护、完善各网盘/视频解析器与分享扩展边界处理，提升列表滚动、实时活动与无障碍体验。\n\n## 安装\n\n推荐通过 SideStore / AltStore 订阅本仓库软件源直接接收更新；也可下载下方附件里的 `Cloudn-v1.4.2.ipa` 自行签名后安装（需要 iOS 17 及以上）。",
       "minOSVersion": "17.0"
+    },
+    {
+      "name": "CoolapkDesktop",
+      "bundleIdentifier": "com.coolapk.desktop",
+      "developerName": "coolapk-desktop",
+      "subtitle": "非官方酷安第三方客户端",
+      "localizedDescription": "基于 Tauri 2、Vue 3 和 Rust 的非官方酷安第三方客户端，支持浏览动态、搜索、收藏、私信等功能。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/comment.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/doscovery.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/home.webp"
+      ],
+      "tintColor": "#24C8DB",
+      "versions": [
+        {
+          "version": "1.48.0",
+          "date": "2026-11-24T03:05:28Z",
+          "localizedDescription": "# v1.48.0 更新日志\r\n\r\n比较范围 `v1.47.0 → v1.48.0`\r\n\r\n## 新增\r\n\r\n- 首页支持用 `H` 和 `L` 向前、向后循环切换栏目。\r\n- 外观设置新增三个选项，可居中对齐头条快捷入口和关注分组、隐藏头条快捷入口，以及隐藏页面滚动条。\r\n\r\n## 优化\r\n\r\n- 精简桌面侧栏和窄屏快捷菜单，版本信息、检查更新和反馈可在「关于酷安」查看。\r\n- 开启自动数盟设备 ID 后，启动时会为缺少设备 ID 的当前账号自动获取并保存。\r\n\r\n## 修复\r\n\r\n- 修复快速拖动窗口时首页栏目横向抖动、侧栏反复切换以及窗口边缘闪黑的问题。\r\n- 修复窗口较矮时设置菜单底部条目被裁切的问题，并自动将当前栏目滚动到可见位置。\r\n- 修复移动端打开动态图片时画面跳动的问题。\r\n- 修复部分 H.264 实况照片能在悬停预览播放、打开大图却误报「不支持」的问题。",
+          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.48.0/coolapk-v1.48.0-ios-arm64-unsigned.ipa",
+          "size": 8935653,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "version": "1.48.0",
+      "versionDate": "2026-11-24T03:05:28Z",
+      "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.48.0/coolapk-v1.48.0-ios-arm64-unsigned.ipa",
+      "size": 8935653,
+      "versionDescription": "# v1.48.0 更新日志\r\n\r\n比较范围 `v1.47.0 → v1.48.0`\r\n\r\n## 新增\r\n\r\n- 首页支持用 `H` 和 `L` 向前、向后循环切换栏目。\r\n- 外观设置新增三个选项，可居中对齐头条快捷入口和关注分组、隐藏头条快捷入口，以及隐藏页面滚动条。\r\n\r\n## 优化\r\n\r\n- 精简桌面侧栏和窄屏快捷菜单，版本信息、检查更新和反馈可在「关于酷安」查看。\r\n- 开启自动数盟设备 ID 后，启动时会为缺少设备 ID 的当前账号自动获取并保存。\r\n\r\n## 修复\r\n\r\n- 修复快速拖动窗口时首页栏目横向抖动、侧栏反复切换以及窗口边缘闪黑的问题。\r\n- 修复窗口较矮时设置菜单底部条目被裁切的问题，并自动将当前栏目滚动到可见位置。\r\n- 修复移动端打开动态图片时画面跳动的问题。\r\n- 修复部分 H.264 实况照片能在悬停预览播放、打开大图却误报「不支持」的问题。",
+      "minOSVersion": "14.0"
     },
     {
       "name": "D2R Mobile",
@@ -702,6 +822,34 @@
       "size": 17963367,
       "versionDescription": "* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\n**Full Changelog**: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
       "minOSVersion": "14.0"
+    },
+    {
+      "name": "DouDuo",
+      "bundleIdentifier": "me.rrmm.douduo",
+      "developerName": "81199000",
+      "subtitle": "原生 SwiftUI 第三方抖音客户端，适配折叠屏与 iPad",
+      "localizedDescription": "DouDuo：开源免费的第三方抖音客户端（非官方），原生 SwiftUI，适配 iPhone Duo 折叠屏、iPad 与普通 iPhone。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/home.webp"
+      ],
+      "tintColor": "#FE2C55",
+      "versions": [
+        {
+          "version": "1.7.5",
+          "date": "2026-11-26T20:01:46Z",
+          "localizedDescription": "# DouDuo 1.7.5 · 长视频开头、快进不卡 · 好友消息加载得出来\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 长视频：开头不卡、快进不卡\n- **刚划到长视频不再卡在开头**：以前有时缓冲已经有好几秒，画面还停在第一帧不动，要等十几二十秒。现在内容够了就直接开播。\n- **快进拖完马上接着播**：以前拖到远处，画面会停住不动，要再拖一下才走。现在松手 2 秒内就开始播。\n\n## 信息：好友消息加载得出来了\n- 粉丝私信多的账号，好友的会话以前被挤在后面，一直显示「加载更多会话」却加载不出来。现在点一下会一直往下翻，直到翻出好友会话；翻到底会显示「没有更多会话了」。好友会话太少时，进信息页会自动翻一次。\n- 顶部朋友头像排有时是空的，现在先用最近联系人补上。\n\n## 修复\n- 推荐里刷到直播时偶尔闪退（工单 B48）。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证与仍需确认的边界\n- 长视频开头卡、快进卡：根据作者 iPhone Duo 真机日志修的；快进在模拟器上限速复现过，修前修后对比过，作者真机试过，确认好了很多。\n- 信息页好友会话：作者真机确认能加载出来了。\n- 直播闪退：根据真机崩溃报告修的，没有专门长时间复测。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v1.7.5/DouDuo-1.7.5-unsigned.ipa",
+          "size": 23627752,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "version": "1.7.5",
+      "versionDate": "2026-11-26T20:01:46Z",
+      "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v1.7.5/DouDuo-1.7.5-unsigned.ipa",
+      "size": 23627752,
+      "versionDescription": "# DouDuo 1.7.5 · 长视频开头、快进不卡 · 好友消息加载得出来\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 长视频：开头不卡、快进不卡\n- **刚划到长视频不再卡在开头**：以前有时缓冲已经有好几秒，画面还停在第一帧不动，要等十几二十秒。现在内容够了就直接开播。\n- **快进拖完马上接着播**：以前拖到远处，画面会停住不动，要再拖一下才走。现在松手 2 秒内就开始播。\n\n## 信息：好友消息加载得出来了\n- 粉丝私信多的账号，好友的会话以前被挤在后面，一直显示「加载更多会话」却加载不出来。现在点一下会一直往下翻，直到翻出好友会话；翻到底会显示「没有更多会话了」。好友会话太少时，进信息页会自动翻一次。\n- 顶部朋友头像排有时是空的，现在先用最近联系人补上。\n\n## 修复\n- 推荐里刷到直播时偶尔闪退（工单 B48）。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n\n## 验证与仍需确认的边界\n- 长视频开头卡、快进卡：根据作者 iPhone Duo 真机日志修的；快进在模拟器上限速复现过，修前修后对比过，作者真机试过，确认好了很多。\n- 信息页好友会话：作者真机确认能加载出来了。\n- 直播闪退：根据真机崩溃报告修的，没有专门长时间复测。",
+      "minOSVersion": "26.0"
     },
     {
       "name": "DukeX",
@@ -1065,6 +1213,36 @@
       "minOSVersion": "15.0"
     },
     {
+      "name": "GuoDuo",
+      "bundleIdentifier": "me.rrmm.hongguo",
+      "developerName": "81199000",
+      "subtitle": "原生 SwiftUI 红果短剧客户端，适配折叠屏与 iPad",
+      "localizedDescription": "GuoDuo：开源免费的红果短剧客户端（非官方），原生 SwiftUI，适配 iPhone Duo 折叠屏、iPad 与普通 iPhone。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/play.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/search.webp"
+      ],
+      "tintColor": "#EE3B45",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "date": "2026-11-26T16:49:45Z",
+          "localizedDescription": "# GuoDuo 1.0.1\n\n## 修复\n- 修复每部剧只显示前 3 集的问题：红果官网收紧了分集列表，现在改从红果 App 接口取完整分集，所有集数都能看到、都能播。\n\n## 播放\n- 边下边播：点开一集，文件头一到就开始播，不用等整集下完；往后拖到还没下到的地方也能接着播。\n- 上滑下一集更顺：下一集提前准备好，滑过去直接接上，不再闪黑、不再先铺满再缩回。\n- 滑动切集时不再闪出暂停键和标题（极简模式同样）。\n- 折叠屏外屏：横竖屏切换不再从头播放，竖屏转横屏不再黑一下。",
+          "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.0.1/GuoDuo-1.0.1-unsigned.ipa",
+          "size": 5439351,
+          "minOSVersion": "18.4"
+        }
+      ],
+      "version": "1.0.1",
+      "versionDate": "2026-11-26T16:49:45Z",
+      "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.0.1/GuoDuo-1.0.1-unsigned.ipa",
+      "size": 5439351,
+      "versionDescription": "# GuoDuo 1.0.1\n\n## 修复\n- 修复每部剧只显示前 3 集的问题：红果官网收紧了分集列表，现在改从红果 App 接口取完整分集，所有集数都能看到、都能播。\n\n## 播放\n- 边下边播：点开一集，文件头一到就开始播，不用等整集下完；往后拖到还没下到的地方也能接着播。\n- 上滑下一集更顺：下一集提前准备好，滑过去直接接上，不再闪黑、不再先铺满再缩回。\n- 滑动切集时不再闪出暂停键和标题（极简模式同样）。\n- 折叠屏外屏：横竖屏切换不再从头播放，竖屏转横屏不再黑一下。",
+      "minOSVersion": "18.4"
+    },
+    {
       "name": "HermesEnabler",
       "bundleIdentifier": "com.example.HermesEnabler",
       "developerName": "pookjw",
@@ -1303,6 +1481,41 @@
       "minOSVersion": "16.0"
     },
     {
+      "name": "i短剧",
+      "bundleIdentifier": "com.local.STV",
+      "developerName": "my-name-is-alan",
+      "subtitle": "免费开源的多源短剧/视频/漫画/Telegram 聚合播放器",
+      "localizedDescription": "i短剧是一款面向 iOS / iPadOS（16.0+）的跨端播放与阅读框架。App 本身不内置任何片源、书源、漫画源或频道，支持通过插件、TVBox 配置、本地小说与 Telegram 频道导入内容，提供视频播放、漫画阅读、小说听书等功能。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/01-home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/02-channels.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/04-detail.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/05-player.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/07-danmaku.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/08-plugins.webp"
+      ],
+      "tintColor": "#F05060",
+      "versions": [
+        {
+          "version": "1.6b41",
+          "buildVersion": "41",
+          "date": "2026-11-26T14:44:55Z",
+          "localizedDescription": "i短剧 iOS 1.6b41 (v1.6b41)\n\n包内版本为 1.6 build 41。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2fe0b4969274cca1eccd8697af1a6f4fe82ddb4f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/45838169992",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b41/STV-1.6b41-unsigned.ipa",
+          "size": 54330260,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "version": "1.6b41",
+      "versionDate": "2026-11-26T14:44:55Z",
+      "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.6b41/STV-1.6b41-unsigned.ipa",
+      "size": 54330260,
+      "versionDescription": "i短剧 iOS 1.6b41 (v1.6b41)\n\n包内版本为 1.6 build 41。IPA 未签名（最低 iOS 16），请自行重签侧载。\n\n请选择 Assets 中的 APK / IPA，不要下载 Source code。SHA-256 见附件。\n构建源码：2fe0b4969274cca1eccd8697af1a6f4fe82ddb4f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/45838169992",
+      "minOSVersion": "16.0",
+      "buildVersion": "41"
+    },
+    {
       "name": "Kazumi",
       "bundleIdentifier": "com.example.kazumi",
       "developerName": "Predidit",
@@ -1320,19 +1533,19 @@
       "tintColor": "#4CAF50",
       "versions": [
         {
-          "version": "2.4.6",
-          "date": "2026-11-22T05:42:23Z",
-          "localizedDescription": "- 修复 Bangumi 同步无法使用的问题",
-          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.6/Kazumi_ios_2.4.6_no_sign.ipa",
-          "size": 30369553,
+          "version": "2.4.7",
+          "date": "2026-11-26T05:31:42Z",
+          "localizedDescription": "- 修复 Linux 平台偶发的崩溃问题 (@Predidit)\r\n- 修复 windows 平台偶发的崩溃问题 (#2876) (@Predidit)\r\n- 修复部分规则来源下载只能下载到首个片段的问题 (#2886) (@wanxinlei1)\r\n- 修复桌面平台调整窗体大小时图片闪烁的问题 (@LiggMax)\r\n- 优化 windows/Linux 平台超分辨率性能 (@Predidit)",
+          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa",
+          "size": 30376353,
           "minOSVersion": "13.0"
         }
       ],
-      "version": "2.4.6",
-      "versionDate": "2026-11-22T05:42:23Z",
-      "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.6/Kazumi_ios_2.4.6_no_sign.ipa",
-      "size": 30369553,
-      "versionDescription": "- 修复 Bangumi 同步无法使用的问题",
+      "version": "2.4.7",
+      "versionDate": "2026-11-26T05:31:42Z",
+      "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa",
+      "size": 30376353,
+      "versionDescription": "- 修复 Linux 平台偶发的崩溃问题 (@Predidit)\r\n- 修复 windows 平台偶发的崩溃问题 (#2876) (@Predidit)\r\n- 修复部分规则来源下载只能下载到首个片段的问题 (#2886) (@wanxinlei1)\r\n- 修复桌面平台调整窗体大小时图片闪烁的问题 (@LiggMax)\r\n- 优化 windows/Linux 平台超分辨率性能 (@Predidit)",
       "minOSVersion": "13.0"
     },
     {
@@ -1455,6 +1668,37 @@
       "minOSVersion": "15.0"
     },
     {
+      "name": "LiLite",
+      "bundleIdentifier": "com.liuliuya.PiliNative",
+      "developerName": "liuliuya2333",
+      "subtitle": "轻盈顺滑的第三方哔哩哔哩客户端",
+      "localizedDescription": "使用 SwiftUI / UIKit 从头编写的原生第三方哔哩哔哩客户端，支持 mpv / AVPlayer 双内核、弹幕、画中画与离线缓存，适配 iOS 26 Liquid Glass。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/play.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/profile.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/stream.webp"
+      ],
+      "tintColor": "#14C8F5",
+      "versions": [
+        {
+          "version": "1.0.42",
+          "date": "2026-11-27T18:31:56Z",
+          "localizedDescription": "**播放器和返回动画**\n\n- 应用内小窗缩小、还原时接续同一播放画面。点还原后仍可按住画面反拖，松手后也能重新接手。\n- 调整首页视频卡片返回和详情页分页加载，减少转场期间的布局工作。\n- 调整玻璃进度条，已缓存区间单独显示。普通视频和剧集的「听视频」移至播放器右上角的更多菜单。\n\n**弹幕**\n\n- 直播画面支持整条表情和文字内的多个表情。表情加载沿用当前弹道，竖屏首行避开顶部控件。\n- 切集时清理旧集的弹幕图层与解码任务。密集弹幕优先保留已在画面中的条目，减少途中消失、重新出现的问题。\n\n**视频线路**\n\n- 在「设置 → 网络连接 → 视频线路」输入 HTTPS CDN 域名即可使用自定义线路。支持测速、音频独立选线和原地址回退。\n\n**验证**\n\niPhone 15 Pro Max 使用同一视频，逐轮记录 Instruments 的整段显示延迟。普通小窗缩小和双击还原的累计延迟中位数从 442 ms 降至 358 ms，首页卡片返回从 542 ms 降至 331 ms，还原途中按住反拖从 375 ms 降至 313 ms。真机仍可测到长帧。\n\nGitHub 侧载版，构建 67，本地源码提交 `a987af0`。下载未签名 IPA 后需自行签名安装。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.42/LiLite-1.0.42-unsigned.ipa",
+          "size": 29095363,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "1.0.42",
+      "versionDate": "2026-11-27T18:31:56Z",
+      "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.42/LiLite-1.0.42-unsigned.ipa",
+      "size": 29095363,
+      "versionDescription": "**播放器和返回动画**\n\n- 应用内小窗缩小、还原时接续同一播放画面。点还原后仍可按住画面反拖，松手后也能重新接手。\n- 调整首页视频卡片返回和详情页分页加载，减少转场期间的布局工作。\n- 调整玻璃进度条，已缓存区间单独显示。普通视频和剧集的「听视频」移至播放器右上角的更多菜单。\n\n**弹幕**\n\n- 直播画面支持整条表情和文字内的多个表情。表情加载沿用当前弹道，竖屏首行避开顶部控件。\n- 切集时清理旧集的弹幕图层与解码任务。密集弹幕优先保留已在画面中的条目，减少途中消失、重新出现的问题。\n\n**视频线路**\n\n- 在「设置 → 网络连接 → 视频线路」输入 HTTPS CDN 域名即可使用自定义线路。支持测速、音频独立选线和原地址回退。\n\n**验证**\n\niPhone 15 Pro Max 使用同一视频，逐轮记录 Instruments 的整段显示延迟。普通小窗缩小和双击还原的累计延迟中位数从 442 ms 降至 358 ms，首页卡片返回从 542 ms 降至 331 ms，还原途中按住反拖从 375 ms 降至 313 ms。真机仍可测到长帧。\n\nGitHub 侧载版，构建 67，本地源码提交 `a987af0`。下载未签名 IPA 后需自行签名安装。",
+      "minOSVersion": "17.0"
+    },
+    {
       "name": "LinuxRunner",
       "bundleIdentifier": "dev.linuxrunner.app",
       "developerName": "Leminos",
@@ -1500,18 +1744,18 @@
       "versions": [
         {
           "version": "3.8.14",
-          "date": "2026-11-20T15:07:22Z",
-          "localizedDescription": "**Commit:** [b0f53e8934df325970e9b6ff52932a43b585c424](https://github.com/LiveContainer/LiveContainer/commit/b0f53e8934df325970e9b6ff52932a43b585c424)\n**Message:** fix build\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/44759628484/attempts/1).",
+          "date": "2026-11-27T08:54:37Z",
+          "localizedDescription": "**Commit:** [f7965ef83fe281f008de180c2ac4a90f093451f9](https://github.com/LiveContainer/LiveContainer/commit/f7965ef83fe281f008de180c2ac4a90f093451f9)\n**Message:** Fix Launch App Intent open-url parameter handling\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/45969131746/attempts/1).",
           "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-          "size": 23997201,
+          "size": 23997759,
           "minOSVersion": "15.0"
         }
       ],
       "version": "3.8.14",
-      "versionDate": "2026-11-20T15:07:22Z",
+      "versionDate": "2026-11-27T08:54:37Z",
       "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-      "size": 23997201,
-      "versionDescription": "**Commit:** [b0f53e8934df325970e9b6ff52932a43b585c424](https://github.com/LiveContainer/LiveContainer/commit/b0f53e8934df325970e9b6ff52932a43b585c424)\n**Message:** fix build\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/44759628484/attempts/1).",
+      "size": 23997759,
+      "versionDescription": "**Commit:** [f7965ef83fe281f008de180c2ac4a90f093451f9](https://github.com/LiveContainer/LiveContainer/commit/f7965ef83fe281f008de180c2ac4a90f093451f9)\n**Message:** Fix Launch App Intent open-url parameter handling\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/45969131746/attempts/1).",
       "minOSVersion": "15.0"
     },
     {
@@ -1839,19 +2083,19 @@
       "tintColor": "#8844F6",
       "versions": [
         {
-          "version": "2.0.4",
-          "date": "2026-11-25T17:55:21Z",
-          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.4`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端，带来一致的核心功能闭环与地道原生界面体验。\n\n### 本版本核心亮点\n\n- **媒体服务器优先直连播放与跨端实时进度同步**：\n  - 支持客户端探测并优先直连媒体服务器（LAN / WAN 媒体流直通），当不具备直连条件或探测超时时自动平滑回退至 MoviePilot 后台代理流，显著降低中转服务器带宽压力。\n  - 新增媒体服务器账号绑定与三端实时播放进度同步（起播、定时心跳、暂停、拖拽与停止上报），多端无缝续播。\n- **三端多内核播放引擎升级**：\n  - 在「设置 → 播放偏好」中提供播放引擎、解码模式、缓冲策略、夜间人声增强、字幕缩放与外部播放器模板等可持久化配置，并在播放器内支持多内核热切换（iOS 支持 AVPlayer / MPV / VLCKit，Android 支持 Media3 / MPV，HarmonyOS NEXT 支持原生 AVPlayer 与增强路由）。\n  - 本地与存储音频全面支持基于 HTTP Range 票据的边加载边播放与锁屏播控体验，同时优化 SMB 存储流式下载兼容性。\n  - 三端音乐播放全面支持读取音频文件内嵌封面与内嵌歌词（支持 FLAC `VORBIS_COMMENT`/`PICTURE`、ID3v2.2~2.4 `APIC`/`USLT`/`SYLT`/`TXXX`、MP4/M4A `covr`/`©lyr` 及 Ogg Vorbis/Opus），兼容同步 LRC 与无时间轴纯文本歌词，并联动动态取色、迷你播控条与系统锁屏封面。\n- **三端原生弹幕系统**：\n  - 视频播放器内置原生弹幕渲染层，支持后端弹幕配置、剧集匹配与手动切换、开关控制、字号/透明度/速度/显示区域/时间偏移调节以及画中画自动避让，并对旧版后端提供友好升级提示。\n- **Vue 联邦插件本地预热运行时与全量原生能力桥接**：\n  - 推出零前端端口依赖的本地预热联邦运行时（`mp-plugin://shell/`），通过热池复用、实例隔离磁盘缓存、零令牌原生代发 API 与四层透明视觉融合大幅提升插件首开速度与视觉一致性，并保留兼容网页容器一键回退开关。\n  - 全面向 Vue 联邦插件开放移动端本地原生能力（录音、流式音频播放与锁屏播控、相机拍照、相册/文件读写、剪贴板、震动、屏幕常亮、原生 Toast/确认框与标题栏动作桥接），优化移动端竖屏响应式布局。\n- **稳定性与网络认证专项修复**：\n  - 全面修复并关闭本期全部 GitHub Issues（`#51`、`#53`–`#62`）：新增 Cloudflare Access OAuth 认证与同源凭据透传（含弹幕与插件音频链路）、支持音频内嵌封面与歌词解析、优化资源搜索下载弹窗与 Android 本地目录浏览、改进 iOS APNs 推送设置体验、强化播放内核稳定性与旧版后端向后兼容。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.4` | `MoviePilot-2.0.4-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.4` | `MoviePilot-2.0.4-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.4` | `MoviePilot-2.0.4-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.4` | `MoviePilot-2.0.4-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[5370e06a0667e5f7e8ff100732b5c5e5eda5ed42](https://github.com/jxxghp/MoviePilot-App/commit/5370e06a0667e5f7e8ff100732b5c5e5eda5ed42)。",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.4/MoviePilot-2.0.4-ios-unsigned.ipa",
-          "size": 50997557,
+          "version": "2.0.10",
+          "date": "2026-11-27T19:37:53Z",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.10`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端，带来一致的核心功能闭环与地道原生界面体验。\n\n### 本版本核心亮点\n\n- **发现页与影视详情页支持免配置多元评分展示**：\n  - 无需额外部署或填写第三方密钥，详情页与发现流自动聚合展示 IMDb、TMDB、豆瓣、烂番茄与 Bangumi 多元评分徽标，并在关联 Emby / Plex 媒体库时自动融合媒体服务器侧评分元数据。\n- **三端播放器投屏入口与卡片列表交互优化**：\n  - iOS（系统 AirPlay 路由面板）、Android 与 HarmonyOS NEXT 播放器顶栏统一配备原生投屏图标按钮。\n  - 订阅卡片与下载任务卡片统一收敛为长按唤出删除操作，移除常驻冗余删除按钮；修正订阅页加载骨架屏占位卡片宽度与实际卡片完全对齐。\n- **iOS MPV 增强播放内核体验全面修复**：\n  - **彻底修复内嵌简繁中文字幕显示为方框的问题**：针对新版 iOS 系统苹方字体改用私有 `hvgl` 轮廓表导致 `libass` / `FreeType` 回退为空心方框的问题，新增基于 `CoreText` 矢量轮廓提取的沙盒缓存 `subfont.ttf` 合成管线（覆盖近 3 万个简繁日韩汉字与标点符号），同时保留内封特效字体（`embeddedfonts`）加载能力。\n  - **远端 HTTPS 流经本机环回代理安全起播（`#87`）**：MPV 远端流统一经本机环回代理由系统 `URLSession` 出网，解决内置 GnuTLS 在 iOS 上读不到系统根证书导致 HTTPS 直链无法起播的问题，并杜绝跨源 `302` 重定向泄露实例凭据。\n  - **修复横屏画面偏移、支持小窗画中画并优化锁屏按钮**：修复横竖屏旋转时 `MoltenVK` 画布未重配导致画面偏移至左下角的问题；新增 MPV 系统画中画小窗播放（后台自动切换纯 CPU 软渲染管线防 GPU 挂起强杀）；修复 iOS 26 液态玻璃锁定按钮激活后填充纯白圆块遮挡锁头图标的问题。\n- **插件最小化胶囊贴边「超级最小化」与音频缓冲状态栏同步修复（`#88` / `#89`）**：\n  - **最小化胶囊安全区约束、固定紧凑宽度与贴边半圆收缩（`#88`）**：三端应用内悬浮胶囊与 Android `TYPE_APPLICATION_OVERLAY` 系统级悬浮窗统一引入安全区边界约束与归一化坐标持久化，彻底杜绝拖出屏幕外找不回的问题；胶囊文字区固定为紧凑宽度（总宽恒定约 `206dp`）并新增 `capsuleTitle` / `capsuleArtist` 短文案支持，切歌、刷新歌词或播放状态切换不再引起胶囊忽长忽短；拖至左右边缘（默认 `< 24dp`，支持通过 `edgeSnapThresholdDp` 自定义）松手自动吸附并收缩为贴边半圆「超级最小化」胶囊，点击即恢复完整单行播控胶囊。\n  - **缓冲或未真正出声时钉住通知栏媒体进度条（`#89`）**：三端原生内联音频在起播缓冲、在线流 Seek 及弱网重缓冲期间统一上报 `audio.play.state = \"buffering\"` 并暂停推进 `positionMs`，同时将 Android `MediaSession`（`STATE_BUFFERING` + `0f` 倍速）、iOS `MPNowPlayingInfoCenter` 与 HarmonyOS `AVSession` 倍速归零，等真正输出音频后再恢复时间轴推进。\n- **SMB 共享流式播放兼容性增强**：\n  - 配套 V3 后端放宽 SMB 流媒体读取句柄共享锁权限，避免并发流探测与起播期间发生文件占用冲突。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.10` | `MoviePilot-2.0.10-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.10` | `MoviePilot-2.0.10-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.10` | `MoviePilot-2.0.10-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.10` | `MoviePilot-2.0.10-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[d9cb1a5f76409c1cb24a096e96b31d1cc6e44d24](https://github.com/jxxghp/MoviePilot-App/commit/d9cb1a5f76409c1cb24a096e96b31d1cc6e44d24)。",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.10/MoviePilot-2.0.10-ios-unsigned.ipa",
+          "size": 51818796,
           "minOSVersion": "17.0"
         }
       ],
-      "version": "2.0.4",
-      "versionDate": "2026-11-25T17:55:21Z",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.4/MoviePilot-2.0.4-ios-unsigned.ipa",
-      "size": 50997557,
-      "versionDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.4`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端，带来一致的核心功能闭环与地道原生界面体验。\n\n### 本版本核心亮点\n\n- **媒体服务器优先直连播放与跨端实时进度同步**：\n  - 支持客户端探测并优先直连媒体服务器（LAN / WAN 媒体流直通），当不具备直连条件或探测超时时自动平滑回退至 MoviePilot 后台代理流，显著降低中转服务器带宽压力。\n  - 新增媒体服务器账号绑定与三端实时播放进度同步（起播、定时心跳、暂停、拖拽与停止上报），多端无缝续播。\n- **三端多内核播放引擎升级**：\n  - 在「设置 → 播放偏好」中提供播放引擎、解码模式、缓冲策略、夜间人声增强、字幕缩放与外部播放器模板等可持久化配置，并在播放器内支持多内核热切换（iOS 支持 AVPlayer / MPV / VLCKit，Android 支持 Media3 / MPV，HarmonyOS NEXT 支持原生 AVPlayer 与增强路由）。\n  - 本地与存储音频全面支持基于 HTTP Range 票据的边加载边播放与锁屏播控体验，同时优化 SMB 存储流式下载兼容性。\n  - 三端音乐播放全面支持读取音频文件内嵌封面与内嵌歌词（支持 FLAC `VORBIS_COMMENT`/`PICTURE`、ID3v2.2~2.4 `APIC`/`USLT`/`SYLT`/`TXXX`、MP4/M4A `covr`/`©lyr` 及 Ogg Vorbis/Opus），兼容同步 LRC 与无时间轴纯文本歌词，并联动动态取色、迷你播控条与系统锁屏封面。\n- **三端原生弹幕系统**：\n  - 视频播放器内置原生弹幕渲染层，支持后端弹幕配置、剧集匹配与手动切换、开关控制、字号/透明度/速度/显示区域/时间偏移调节以及画中画自动避让，并对旧版后端提供友好升级提示。\n- **Vue 联邦插件本地预热运行时与全量原生能力桥接**：\n  - 推出零前端端口依赖的本地预热联邦运行时（`mp-plugin://shell/`），通过热池复用、实例隔离磁盘缓存、零令牌原生代发 API 与四层透明视觉融合大幅提升插件首开速度与视觉一致性，并保留兼容网页容器一键回退开关。\n  - 全面向 Vue 联邦插件开放移动端本地原生能力（录音、流式音频播放与锁屏播控、相机拍照、相册/文件读写、剪贴板、震动、屏幕常亮、原生 Toast/确认框与标题栏动作桥接），优化移动端竖屏响应式布局。\n- **稳定性与网络认证专项修复**：\n  - 全面修复并关闭本期全部 GitHub Issues（`#51`、`#53`–`#62`）：新增 Cloudflare Access OAuth 认证与同源凭据透传（含弹幕与插件音频链路）、支持音频内嵌封面与歌词解析、优化资源搜索下载弹窗与 Android 本地目录浏览、改进 iOS APNs 推送设置体验、强化播放内核稳定性与旧版后端向后兼容。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.4` | `MoviePilot-2.0.4-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.4` | `MoviePilot-2.0.4-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.4` | `MoviePilot-2.0.4-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.4` | `MoviePilot-2.0.4-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[5370e06a0667e5f7e8ff100732b5c5e5eda5ed42](https://github.com/jxxghp/MoviePilot-App/commit/5370e06a0667e5f7e8ff100732b5c5e5eda5ed42)。",
+      "version": "2.0.10",
+      "versionDate": "2026-11-27T19:37:53Z",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.10/MoviePilot-2.0.10-ios-unsigned.ipa",
+      "size": 51818796,
+      "versionDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.0.10`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端，带来一致的核心功能闭环与地道原生界面体验。\n\n### 本版本核心亮点\n\n- **发现页与影视详情页支持免配置多元评分展示**：\n  - 无需额外部署或填写第三方密钥，详情页与发现流自动聚合展示 IMDb、TMDB、豆瓣、烂番茄与 Bangumi 多元评分徽标，并在关联 Emby / Plex 媒体库时自动融合媒体服务器侧评分元数据。\n- **三端播放器投屏入口与卡片列表交互优化**：\n  - iOS（系统 AirPlay 路由面板）、Android 与 HarmonyOS NEXT 播放器顶栏统一配备原生投屏图标按钮。\n  - 订阅卡片与下载任务卡片统一收敛为长按唤出删除操作，移除常驻冗余删除按钮；修正订阅页加载骨架屏占位卡片宽度与实际卡片完全对齐。\n- **iOS MPV 增强播放内核体验全面修复**：\n  - **彻底修复内嵌简繁中文字幕显示为方框的问题**：针对新版 iOS 系统苹方字体改用私有 `hvgl` 轮廓表导致 `libass` / `FreeType` 回退为空心方框的问题，新增基于 `CoreText` 矢量轮廓提取的沙盒缓存 `subfont.ttf` 合成管线（覆盖近 3 万个简繁日韩汉字与标点符号），同时保留内封特效字体（`embeddedfonts`）加载能力。\n  - **远端 HTTPS 流经本机环回代理安全起播（`#87`）**：MPV 远端流统一经本机环回代理由系统 `URLSession` 出网，解决内置 GnuTLS 在 iOS 上读不到系统根证书导致 HTTPS 直链无法起播的问题，并杜绝跨源 `302` 重定向泄露实例凭据。\n  - **修复横屏画面偏移、支持小窗画中画并优化锁屏按钮**：修复横竖屏旋转时 `MoltenVK` 画布未重配导致画面偏移至左下角的问题；新增 MPV 系统画中画小窗播放（后台自动切换纯 CPU 软渲染管线防 GPU 挂起强杀）；修复 iOS 26 液态玻璃锁定按钮激活后填充纯白圆块遮挡锁头图标的问题。\n- **插件最小化胶囊贴边「超级最小化」与音频缓冲状态栏同步修复（`#88` / `#89`）**：\n  - **最小化胶囊安全区约束、固定紧凑宽度与贴边半圆收缩（`#88`）**：三端应用内悬浮胶囊与 Android `TYPE_APPLICATION_OVERLAY` 系统级悬浮窗统一引入安全区边界约束与归一化坐标持久化，彻底杜绝拖出屏幕外找不回的问题；胶囊文字区固定为紧凑宽度（总宽恒定约 `206dp`）并新增 `capsuleTitle` / `capsuleArtist` 短文案支持，切歌、刷新歌词或播放状态切换不再引起胶囊忽长忽短；拖至左右边缘（默认 `< 24dp`，支持通过 `edgeSnapThresholdDp` 自定义）松手自动吸附并收缩为贴边半圆「超级最小化」胶囊，点击即恢复完整单行播控胶囊。\n  - **缓冲或未真正出声时钉住通知栏媒体进度条（`#89`）**：三端原生内联音频在起播缓冲、在线流 Seek 及弱网重缓冲期间统一上报 `audio.play.state = \"buffering\"` 并暂停推进 `positionMs`，同时将 Android `MediaSession`（`STATE_BUFFERING` + `0f` 倍速）、iOS `MPNowPlayingInfoCenter` 与 HarmonyOS `AVSession` 倍速归零，等真正输出音频后再恢复时间轴推进。\n- **SMB 共享流式播放兼容性增强**：\n  - 配套 V3 后端放宽 SMB 流媒体读取句柄共享锁权限，避免并发流探测与起播期间发生文件占用冲突。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.0.10` | `MoviePilot-2.0.10-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.0.10` | `MoviePilot-2.0.10-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.0.10` | `MoviePilot-2.0.10-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.0.10` | `MoviePilot-2.0.10-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。\n\n构建源码：[d9cb1a5f76409c1cb24a096e96b31d1cc6e44d24](https://github.com/jxxghp/MoviePilot-App/commit/d9cb1a5f76409c1cb24a096e96b31d1cc6e44d24)。",
       "minOSVersion": "17.0"
     },
     {
@@ -1870,18 +2114,18 @@
       "versions": [
         {
           "version": "1.3.3",
-          "date": "2026-11-20T06:01:32Z",
-          "localizedDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-20\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\n\n\n## What's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/175\n* release: v1.3.2 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/176\n* style(download): 重设计下载资源弹窗 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/180\n* feat(widget): 订阅日历小组件支持多尺寸并修复 ColorOS 尺寸错乱 by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/181\n* release: v1.3.3 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/183\n\n\n**Full Changelog**: https://github.com/singleton-altman/MoviePilotLite/compare/release-v1.3.1-2026-11-06...release-v1.3.3-2026-11-20",
-          "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-20/ios-v1.3.3-2026-11-20.ipa",
-          "size": 37758534,
+          "date": "2026-11-27T07:03:46Z",
+          "localizedDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-27\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\n\n\n## What's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/175\n* release: v1.3.2 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/176\n* style(download): 重设计下载资源弹窗 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/180\n* feat(widget): 订阅日历小组件支持多尺寸并修复 ColorOS 尺寸错乱 by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/181\n* release: v1.3.3 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/183\n\n\n**Full Changelog**: https://github.com/singleton-altman/MoviePilotLite/compare/release-v1.3.1-2026-11-06...release-v1.3.3-2026-11-27",
+          "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-27/ios-v1.3.3-2026-11-27.ipa",
+          "size": 37758539,
           "minOSVersion": "15.0"
         }
       ],
       "version": "1.3.3",
-      "versionDate": "2026-11-20T06:01:32Z",
-      "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-20/ios-v1.3.3-2026-11-20.ipa",
-      "size": 37758534,
-      "versionDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-20\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\n\n\n## What's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/175\n* release: v1.3.2 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/176\n* style(download): 重设计下载资源弹窗 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/180\n* feat(widget): 订阅日历小组件支持多尺寸并修复 ColorOS 尺寸错乱 by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/181\n* release: v1.3.3 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/183\n\n\n**Full Changelog**: https://github.com/singleton-altman/MoviePilotLite/compare/release-v1.3.1-2026-11-06...release-v1.3.3-2026-11-20",
+      "versionDate": "2026-11-27T07:03:46Z",
+      "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-27/ios-v1.3.3-2026-11-27.ipa",
+      "size": 37758539,
+      "versionDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-27\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\n\n\n## What's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/175\n* release: v1.3.2 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/176\n* style(download): 重设计下载资源弹窗 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/180\n* feat(widget): 订阅日历小组件支持多尺寸并修复 ColorOS 尺寸错乱 by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/181\n* release: v1.3.3 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/183\n\n\n**Full Changelog**: https://github.com/singleton-altman/MoviePilotLite/compare/release-v1.3.1-2026-11-06...release-v1.3.3-2026-11-27",
       "minOSVersion": "15.0"
     },
     {
@@ -2013,19 +2257,19 @@
       "tintColor": "#1060F0",
       "versions": [
         {
-          "version": "1.0.10",
-          "date": "2026-11-24T04:34:33Z",
-          "localizedDescription": "* Replace floating toolbar handle with assistive ball\n* Fixes and improvements",
-          "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.0.10/OpenScreenSharing.ipa",
-          "size": 11765704,
+          "version": "1.0.11",
+          "date": "2026-11-26T04:39:39Z",
+          "localizedDescription": "* Stash idle assistive ball into screen edge\n* Fixes and improvements",
+          "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.0.11/OpenScreenSharing.ipa",
+          "size": 11813792,
           "minOSVersion": "15.0"
         }
       ],
-      "version": "1.0.10",
-      "versionDate": "2026-11-24T04:34:33Z",
-      "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.0.10/OpenScreenSharing.ipa",
-      "size": 11765704,
-      "versionDescription": "* Replace floating toolbar handle with assistive ball\n* Fixes and improvements",
+      "version": "1.0.11",
+      "versionDate": "2026-11-26T04:39:39Z",
+      "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.0.11/OpenScreenSharing.ipa",
+      "size": 11813792,
+      "versionDescription": "* Stash idle assistive ball into screen edge\n* Fixes and improvements",
       "minOSVersion": "15.0"
     },
     {
@@ -2128,19 +2372,19 @@
       "tintColor": "#2080F0",
       "versions": [
         {
-          "version": "0.3.8",
-          "date": "2026-11-10T17:28:17Z",
-          "localizedDescription": "## New\n\n- **Keep Running in Background.** On by default, in **Settings → Background**. While a backup has work iOS won't move on its own, the app keeps itself from being suspended the way SideStore does, by playing silence mixed with whatever else is playing. No permission is needed, and the backup keeps going with the app closed or the phone locked. When the queue is done, after 12 hours, or if iOS interrupts it, it stops and the app sleeps again. If calls or music keep stopping it, switch **Method** to **Location**, which asks for location permission and uses coarse updates instead. ([#2](https://github.com/g8row/PhotosBackup/issues/2), [#41](https://github.com/g8row/PhotosBackup/pull/41))\n\n- **Backup keeps going after you leave the app (iOS 26), for real this time.** 0.3.7's IPA was built with Xcode 16.4, which left this feature out, so there was no Live Activity. Releases are now built with Xcode 26.3. ([#39](https://github.com/g8row/PhotosBackup/pull/39))\n\n- **An edited video's original is backed up too**, so the Google Photos app counts it, including Cinematic videos, which the camera saves as edited. ([#38](https://github.com/g8row/PhotosBackup/pull/38), thanks @saileshbro)\n\n- **Back Up Live Photo Motion is now on by default.** ([#38](https://github.com/g8row/PhotosBackup/pull/38))\n\n## Fixed\n\n- **The app forgot what it had already backed up.** ([#34](https://github.com/g8row/PhotosBackup/issues/34), [#22](https://github.com/g8row/PhotosBackup/issues/22), [#40](https://github.com/g8row/PhotosBackup/pull/40), thanks @josippapez) The app forgot every photo iOS reported as changed, and iOS reports a lot more than edits: favourites, albums, and the photo analysis it redoes on the whole library after an iOS update. One report had a single background window forget 36,615 backups. A photo is now only re-checked when its edit actually changed, and photos backed up before this release keep their record.\n\n- **Big backups are much lighter on CPU and disk.** ([#13](https://github.com/g8row/PhotosBackup/issues/13), [#34](https://github.com/g8row/PhotosBackup/issues/34), [#42](https://github.com/g8row/PhotosBackup/pull/42)) Uploads were hashing one file at a time, and the queue was rewritten to disk several times a second. That's what iOS was closing the app for in the reports. Hashing now runs alongside the uploads, and the queue is saved at most once a second.\n\n- **The screen stays on while a backup runs in the app** if Keep Running in Background is off. With it on, the phone can lock normally. ([#37](https://github.com/g8row/PhotosBackup/issues/37))\n\n- **The Activity tab is fast on big backups.** ([#8](https://github.com/g8row/PhotosBackup/issues/8), [#42](https://github.com/g8row/PhotosBackup/pull/42)) It drew a row for every item in the queue. It now shows what's in progress or failed, the next 20 and the last 50 finished, and says how many more there are.\n\n## Worth knowing\n\n- **If your progress already reset on 0.3.7**, the first launch may go over those photos once more. Most settle without uploading anything, and it shouldn't happen again.\n- **Keep Running in Background uses more battery**, and swiping the app away in the app switcher still stops it. Charging overnight is still the best time for a big backup.\n- The diagnostic report now has a **Keep-alive** line saying whether it was running.\n\n## Notes\n\n- 208 tests, 206 passing (2 opt-in live tests skipped).\n- Tested on iOS 26.5 and 18.6 simulators. Not tested on a device yet. If something is off, **Settings → Support → Create Diagnostic Report** and attach it to an issue.",
-          "downloadURL": "https://github.com/g8row/PhotosBackup/releases/download/0.3.8/PhotosBackup.ipa",
-          "size": 2816914,
+          "version": "0.4.1",
+          "date": "2026-11-27T13:11:42Z",
+          "localizedDescription": "### What's new\n\n- **Backup filters & limits (#14, #23, #32):**\n  - **Media Types** (`Settings → Backup`): choose **Photos & Videos**, **Photos Only**, or **Videos Only** across selected albums and picked folders.\n  - **Only Back Up After Date** (`Settings → Backup`): back up only items created on or after a chosen date/time, with a quick **Set to Now** button.\n  - **Only While Charging**, **Minimum Battery**, and **Daily Upload Limit** (500 MB–10 GB/day, counting only bytes actually uploaded — duplicates already in Google Photos don't count — and resuming automatically the next day).\n- **Edited photo originals (#33):** Opt-in **Back Up Edited Photo Originals** toggle under `Settings → Backup` to upload the unedited original alongside the edited version (and backfill originals for edited photos already backed up).\n- **Export / Import Backup History (#34):** Save or restore a privacy-safe JSON archive of backed-up item records and Google album links under `Settings → Support → Storage` (no credentials or media), so reinstalling or switching signing certificates doesn't require re-checking your whole library.\n- **Background backup improvements (#47):**\n  - Added `BGAppRefreshTask` scheduling alongside `BGProcessingTask` for more frequent background discovery.\n  - Decoupled background `URLSession` transfer handoff (up to 8 concurrent transfers with a 512 MB staging budget while keeping local export/hashing at 2).\n  - Moved PhotoKit library change scans off the main thread so background expiry and UI turns stay responsive.\n  - Opt-in **Wake on Location Change** (`Settings → Background`, requires Always location permission) to wake and discover new photos when travelling or arriving home; coordinates are ignored.\n\n### Install\n- SideStore / AltStore / Feather source: `https://g8row.github.io/PhotosBackup/apps.json`\n- Or download `PhotosBackup.ipa` (built by GitHub Actions from this tag, verified by `PhotosBackup.ipa.sha256`) once the release workflow finishes attaching it.",
+          "downloadURL": "https://github.com/g8row/PhotosBackup/releases/download/0.4.1/PhotosBackup.ipa",
+          "size": 2973509,
           "minOSVersion": "15.0"
         }
       ],
-      "version": "0.3.8",
-      "versionDate": "2026-11-10T17:28:17Z",
-      "downloadURL": "https://github.com/g8row/PhotosBackup/releases/download/0.3.8/PhotosBackup.ipa",
-      "size": 2816914,
-      "versionDescription": "## New\n\n- **Keep Running in Background.** On by default, in **Settings → Background**. While a backup has work iOS won't move on its own, the app keeps itself from being suspended the way SideStore does, by playing silence mixed with whatever else is playing. No permission is needed, and the backup keeps going with the app closed or the phone locked. When the queue is done, after 12 hours, or if iOS interrupts it, it stops and the app sleeps again. If calls or music keep stopping it, switch **Method** to **Location**, which asks for location permission and uses coarse updates instead. ([#2](https://github.com/g8row/PhotosBackup/issues/2), [#41](https://github.com/g8row/PhotosBackup/pull/41))\n\n- **Backup keeps going after you leave the app (iOS 26), for real this time.** 0.3.7's IPA was built with Xcode 16.4, which left this feature out, so there was no Live Activity. Releases are now built with Xcode 26.3. ([#39](https://github.com/g8row/PhotosBackup/pull/39))\n\n- **An edited video's original is backed up too**, so the Google Photos app counts it, including Cinematic videos, which the camera saves as edited. ([#38](https://github.com/g8row/PhotosBackup/pull/38), thanks @saileshbro)\n\n- **Back Up Live Photo Motion is now on by default.** ([#38](https://github.com/g8row/PhotosBackup/pull/38))\n\n## Fixed\n\n- **The app forgot what it had already backed up.** ([#34](https://github.com/g8row/PhotosBackup/issues/34), [#22](https://github.com/g8row/PhotosBackup/issues/22), [#40](https://github.com/g8row/PhotosBackup/pull/40), thanks @josippapez) The app forgot every photo iOS reported as changed, and iOS reports a lot more than edits: favourites, albums, and the photo analysis it redoes on the whole library after an iOS update. One report had a single background window forget 36,615 backups. A photo is now only re-checked when its edit actually changed, and photos backed up before this release keep their record.\n\n- **Big backups are much lighter on CPU and disk.** ([#13](https://github.com/g8row/PhotosBackup/issues/13), [#34](https://github.com/g8row/PhotosBackup/issues/34), [#42](https://github.com/g8row/PhotosBackup/pull/42)) Uploads were hashing one file at a time, and the queue was rewritten to disk several times a second. That's what iOS was closing the app for in the reports. Hashing now runs alongside the uploads, and the queue is saved at most once a second.\n\n- **The screen stays on while a backup runs in the app** if Keep Running in Background is off. With it on, the phone can lock normally. ([#37](https://github.com/g8row/PhotosBackup/issues/37))\n\n- **The Activity tab is fast on big backups.** ([#8](https://github.com/g8row/PhotosBackup/issues/8), [#42](https://github.com/g8row/PhotosBackup/pull/42)) It drew a row for every item in the queue. It now shows what's in progress or failed, the next 20 and the last 50 finished, and says how many more there are.\n\n## Worth knowing\n\n- **If your progress already reset on 0.3.7**, the first launch may go over those photos once more. Most settle without uploading anything, and it shouldn't happen again.\n- **Keep Running in Background uses more battery**, and swiping the app away in the app switcher still stops it. Charging overnight is still the best time for a big backup.\n- The diagnostic report now has a **Keep-alive** line saying whether it was running.\n\n## Notes\n\n- 208 tests, 206 passing (2 opt-in live tests skipped).\n- Tested on iOS 26.5 and 18.6 simulators. Not tested on a device yet. If something is off, **Settings → Support → Create Diagnostic Report** and attach it to an issue.",
+      "version": "0.4.1",
+      "versionDate": "2026-11-27T13:11:42Z",
+      "downloadURL": "https://github.com/g8row/PhotosBackup/releases/download/0.4.1/PhotosBackup.ipa",
+      "size": 2973509,
+      "versionDescription": "### What's new\n\n- **Backup filters & limits (#14, #23, #32):**\n  - **Media Types** (`Settings → Backup`): choose **Photos & Videos**, **Photos Only**, or **Videos Only** across selected albums and picked folders.\n  - **Only Back Up After Date** (`Settings → Backup`): back up only items created on or after a chosen date/time, with a quick **Set to Now** button.\n  - **Only While Charging**, **Minimum Battery**, and **Daily Upload Limit** (500 MB–10 GB/day, counting only bytes actually uploaded — duplicates already in Google Photos don't count — and resuming automatically the next day).\n- **Edited photo originals (#33):** Opt-in **Back Up Edited Photo Originals** toggle under `Settings → Backup` to upload the unedited original alongside the edited version (and backfill originals for edited photos already backed up).\n- **Export / Import Backup History (#34):** Save or restore a privacy-safe JSON archive of backed-up item records and Google album links under `Settings → Support → Storage` (no credentials or media), so reinstalling or switching signing certificates doesn't require re-checking your whole library.\n- **Background backup improvements (#47):**\n  - Added `BGAppRefreshTask` scheduling alongside `BGProcessingTask` for more frequent background discovery.\n  - Decoupled background `URLSession` transfer handoff (up to 8 concurrent transfers with a 512 MB staging budget while keeping local export/hashing at 2).\n  - Moved PhotoKit library change scans off the main thread so background expiry and UI turns stay responsive.\n  - Opt-in **Wake on Location Change** (`Settings → Background`, requires Always location permission) to wake and discover new photos when travelling or arriving home; coordinates are ignored.\n\n### Install\n- SideStore / AltStore / Feather source: `https://g8row.github.io/PhotosBackup/apps.json`\n- Or download `PhotosBackup.ipa` (built by GitHub Actions from this tag, verified by `PhotosBackup.ipa.sha256`) once the release workflow finishes attaching it.",
       "minOSVersion": "15.0"
     },
     {
@@ -2296,6 +2540,67 @@
       "minOSVersion": "15.6"
     },
     {
+      "name": "Reloc",
+      "bundleIdentifier": "dev.reloc.ios",
+      "developerName": "Reukix",
+      "subtitle": "面向 iPhone 的外设级定位模拟工具",
+      "localizedDescription": "通过本机回环连接系统的 com.apple.carkit.service 服务，以 iAP2 / MFi-v3 / NMEA 外设身份向系统下发实时坐标。需要外部代理提供指向 10.7.0.1 的本机回环，并先导入配对文件；仅支持 iPhone（iOS 17.0+）。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/location.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/pair.webp"
+      ],
+      "tintColor": "#FD7A65",
+      "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-11-27T11:22:31Z",
+          "localizedDescription": "## Reloc v1.0.4\n\n### 更新\n- **正式支持 iPad**：移除原有的仅限 iPhone 限制，现已支持 iPad（iPadOS 17.0+）直接使用，真机实测正常。\n\n---\n\n### What's New\n- **iPad Support**: Removed the iPhone-only restriction — Reloc now supports iPad (iPadOS 17.0+) and has been verified on real iPad hardware.",
+          "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.4/Reloc.ipa",
+          "size": 3475407,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "1.0.4",
+      "versionDate": "2026-11-27T11:22:31Z",
+      "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.4/Reloc.ipa",
+      "size": 3475407,
+      "versionDescription": "## Reloc v1.0.4\n\n### 更新\n- **正式支持 iPad**：移除原有的仅限 iPhone 限制，现已支持 iPad（iPadOS 17.0+）直接使用，真机实测正常。\n\n---\n\n### What's New\n- **iPad Support**: Removed the iPhone-only restriction — Reloc now supports iPad (iPadOS 17.0+) and has been verified on real iPad hardware.",
+      "minOSVersion": "17.0"
+    },
+    {
+      "name": "RepoPocket",
+      "bundleIdentifier": "com.wm0104.RepoPocket",
+      "developerName": "wm0104",
+      "subtitle": "在 iPhone、iPad 上浏览 GitHub 与管理 Git 项目",
+      "localizedDescription": "借助 Codex 辅助开发的 iOS 简易 GitHub 工具：浏览仓库与代码、编辑提交、管理发行版与 Actions，并支持本地 Git 操作。",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/app-home.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/app-repository.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/app-release-detail.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/git-workspace.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/git-staging.webp"
+      ],
+      "tintColor": "#1080F0",
+      "versions": [
+        {
+          "version": "1.2.8",
+          "date": "2026-11-25T07:40:38Z",
+          "localizedDescription": "完善 1.2.8 分支与工作流操作\n\n修复分支同步、草稿发布、上传和工作流多选，优化本地 Git、编辑器与 IPA 校验。",
+          "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.8/RepoPocket.ipa",
+          "size": 13507558,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "version": "1.2.8",
+      "versionDate": "2026-11-25T07:40:38Z",
+      "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.8/RepoPocket.ipa",
+      "size": 13507558,
+      "versionDescription": "完善 1.2.8 分支与工作流操作\n\n修复分支同步、草稿发布、上传和工作流多选，优化本地 Git、编辑器与 IPA 校验。",
+      "minOSVersion": "15.0"
+    },
+    {
       "name": "RewindBox",
       "bundleIdentifier": "com.neogamelab.neostation",
       "developerName": "TarbleFR",
@@ -2360,6 +2665,36 @@
       "minOSVersion": "15.0"
     },
     {
+      "name": "Roam Control",
+      "bundleIdentifier": "com.sean.roamcontrol",
+      "developerName": "seanhowarthdev",
+      "subtitle": "Choose, test and move your iPhone's reported location",
+      "localizedDescription": "Set a fixed reported location, preview and simulate Apple Maps walking routes, and save favourites and history — all from one map. Requires iOS 27 or newer, and guided LocalDevVPN-compatible sessions for Wi-Fi and mobile data.",
+      "iconURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Roam-Control/icon.webp",
+      "screenshots": [
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Roam-Control/images/welcome.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Roam-Control/images/fixed-location.webp",
+        "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Roam-Control/images/walking-preview.webp"
+      ],
+      "tintColor": "#1090F0",
+      "versions": [
+        {
+          "version": "0.9.9",
+          "date": "2026-10-20T19:33:03Z",
+          "localizedDescription": "<!-- roam-control-distribution-update -->\n\n> [!IMPORTANT]\n> **Distribution update - 25 November 2026**\n>\n> Roam Control was released on the App Store on 24 November 2026. Following a subsequent re-evaluation by Apple, App Store and TestFlight availability have been disabled.\n>\n> The original [Roam Control 0.9.9 (Build 105)](https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9) IPA is available again for independent sideloading. This is an existing release, not a new update.\n>\n> Apple has been contacted and clarification is pending.\n>\n> **Do not unnecessarily delete or uninstall your existing Roam Control installation.** Migration to the App Store remains suspended.\n>\n> Existing users are encouraged to create a backup through **Settings > Backup & Restore**, where supported, and save it safely outside the app.\n>\n> Roam Control has not been discontinued.\n>\n> See the [Installation Guide](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/Installation.md) for current guidance.\n\n**Available release:** Roam Control 0.9.9 (Build 105)\n\nOriginally released on 20 October 2026. Restored for independent sideloading on 25 November 2026.\n\nThe IPA attached below is the original, unchanged Build 105 release.\n\nBuild 108 was released on the App Store on 24 November 2026 and removed on 25 November 2026. Existing users should retain their working installation.\n\n[Download Build 105 IPA](https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa)\n\n---\n\n## Highlights\n\n### 🌍 Roam Control in 10 Languages\nChoose English, Hebrew, Arabic, Simplified Chinese, Traditional Chinese, Japanese, Vietnamese, French, German or Spanish, or use System Default to select from the supported languages based on your iPhone's language preferences. Switch languages immediately, with right-to-left layout support for Hebrew and Arabic.\n\n### 🗺️ Better Maps and Routes\nRefined map controls, route handling and coordinate compatibility, with clearer handling when a route cannot be created.\n\n### 🔄 Smarter Connection Recovery\nImproved connection and location-session recovery when the app is allowed to run. iOS may suspend background apps, so unattended recovery cannot be guaranteed.\n\n### 🚶 Your Speed, Your Route\nCustom movement speeds for Walking, Cycling and Driving, refined driving targets and travel-time estimates, plus improvements to live walking-speed display.\n\n### ✨ UI Refinements\nA clearer language picker with native-language subtitles, improved recovery presentation and better handling of translated text throughout the app.\n\n## What's New\n\n### Localisation\n- Eight new languages bring the total to ten, plus System Default.\n- Language changes apply immediately without relaunching Roam Control.\n- Arabic/Hebrew right-to-left layouts and isolation of PINs, versions and place names.\n- Simplified/Traditional Chinese selection respects script and regional language preferences.\n- Improved plural forms, multi-argument messages, system permissions text and interface sizing.\n\n### Maps and Movement\n- Refined map interaction and coordinate compatibility.\n- Improvements to route handling and route-failure feedback.\n- Custom Walking, Cycling and Driving movement-speed preferences.\n- Better driving speed targets, route time estimates and walking-speed display.\n\n### Connection Health and Recovery\n- Improved reconnection and session-recovery behaviour while iOS allows background or foreground execution.\n- Refined recovery controls and user guidance.\n- Existing LocalDevVPN pairing, diagnostics and Stop & Restore remain available.\n\n## Before You Install\n- **iOS 27 or newer** and **Developer Mode** are required.\n- **LocalDevVPN is still required** for local pairing connectivity.\n- The IPA is **unsigned**. Sign and install it using SideStore or another compatible method.\n- For LiveContainer, enable **Fix Local Notifications** before the first launch.\n\n> **Upgrading directly from 0.9.4 or earlier?** Back up favourites, history and supported preferences before migrating to the newer `com.roamcontrol` app identifier. The older app's data will not automatically transfer. Pairing records are not included in backups, so you will need to pair again. See the [migration guide](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/Migration095.md).\n\n## Download and Integrity\n\n**IPA:** `RoamControl-0.9.9-Build105.ipa`\n\n**SHA-256:** `211f1057c70292da468226b39808d8777549c02923c14afc504d9e1d2daba86e`\n\nRead the [Installation Guide](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/Installation.md), [full changelog](https://github.com/seanhowarthdev/Roam-Control/blob/main/CHANGELOG.md) and [Responsible Use policy](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/ResponsibleUse.md).\n\nThanks to everyone who's tested Roam Control and shared feedback. Please report any issues or language improvements through GitHub Issues or our community Discord.",
+          "downloadURL": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
+          "size": 4627321,
+          "minOSVersion": "27.0"
+        }
+      ],
+      "version": "0.9.9",
+      "versionDate": "2026-10-20T19:33:03Z",
+      "downloadURL": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
+      "size": 4627321,
+      "versionDescription": "<!-- roam-control-distribution-update -->\n\n> [!IMPORTANT]\n> **Distribution update - 25 November 2026**\n>\n> Roam Control was released on the App Store on 24 November 2026. Following a subsequent re-evaluation by Apple, App Store and TestFlight availability have been disabled.\n>\n> The original [Roam Control 0.9.9 (Build 105)](https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9) IPA is available again for independent sideloading. This is an existing release, not a new update.\n>\n> Apple has been contacted and clarification is pending.\n>\n> **Do not unnecessarily delete or uninstall your existing Roam Control installation.** Migration to the App Store remains suspended.\n>\n> Existing users are encouraged to create a backup through **Settings > Backup & Restore**, where supported, and save it safely outside the app.\n>\n> Roam Control has not been discontinued.\n>\n> See the [Installation Guide](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/Installation.md) for current guidance.\n\n**Available release:** Roam Control 0.9.9 (Build 105)\n\nOriginally released on 20 October 2026. Restored for independent sideloading on 25 November 2026.\n\nThe IPA attached below is the original, unchanged Build 105 release.\n\nBuild 108 was released on the App Store on 24 November 2026 and removed on 25 November 2026. Existing users should retain their working installation.\n\n[Download Build 105 IPA](https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa)\n\n---\n\n## Highlights\n\n### 🌍 Roam Control in 10 Languages\nChoose English, Hebrew, Arabic, Simplified Chinese, Traditional Chinese, Japanese, Vietnamese, French, German or Spanish, or use System Default to select from the supported languages based on your iPhone's language preferences. Switch languages immediately, with right-to-left layout support for Hebrew and Arabic.\n\n### 🗺️ Better Maps and Routes\nRefined map controls, route handling and coordinate compatibility, with clearer handling when a route cannot be created.\n\n### 🔄 Smarter Connection Recovery\nImproved connection and location-session recovery when the app is allowed to run. iOS may suspend background apps, so unattended recovery cannot be guaranteed.\n\n### 🚶 Your Speed, Your Route\nCustom movement speeds for Walking, Cycling and Driving, refined driving targets and travel-time estimates, plus improvements to live walking-speed display.\n\n### ✨ UI Refinements\nA clearer language picker with native-language subtitles, improved recovery presentation and better handling of translated text throughout the app.\n\n## What's New\n\n### Localisation\n- Eight new languages bring the total to ten, plus System Default.\n- Language changes apply immediately without relaunching Roam Control.\n- Arabic/Hebrew right-to-left layouts and isolation of PINs, versions and place names.\n- Simplified/Traditional Chinese selection respects script and regional language preferences.\n- Improved plural forms, multi-argument messages, system permissions text and interface sizing.\n\n### Maps and Movement\n- Refined map interaction and coordinate compatibility.\n- Improvements to route handling and route-failure feedback.\n- Custom Walking, Cycling and Driving movement-speed preferences.\n- Better driving speed targets, route time estimates and walking-speed display.\n\n### Connection Health and Recovery\n- Improved reconnection and session-recovery behaviour while iOS allows background or foreground execution.\n- Refined recovery controls and user guidance.\n- Existing LocalDevVPN pairing, diagnostics and Stop & Restore remain available.\n\n## Before You Install\n- **iOS 27 or newer** and **Developer Mode** are required.\n- **LocalDevVPN is still required** for local pairing connectivity.\n- The IPA is **unsigned**. Sign and install it using SideStore or another compatible method.\n- For LiveContainer, enable **Fix Local Notifications** before the first launch.\n\n> **Upgrading directly from 0.9.4 or earlier?** Back up favourites, history and supported preferences before migrating to the newer `com.roamcontrol` app identifier. The older app's data will not automatically transfer. Pairing records are not included in backups, so you will need to pair again. See the [migration guide](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/Migration095.md).\n\n## Download and Integrity\n\n**IPA:** `RoamControl-0.9.9-Build105.ipa`\n\n**SHA-256:** `211f1057c70292da468226b39808d8777549c02923c14afc504d9e1d2daba86e`\n\nRead the [Installation Guide](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/Installation.md), [full changelog](https://github.com/seanhowarthdev/Roam-Control/blob/main/CHANGELOG.md) and [Responsible Use policy](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/ResponsibleUse.md).\n\nThanks to everyone who's tested Roam Control and shared feedback. Please report any issues or language improvements through GitHub Issues or our community Discord.",
+      "minOSVersion": "27.0"
+    },
+    {
       "name": "Rush Hours",
       "bundleIdentifier": "com.rushhours.app",
       "developerName": "ekomlenovic",
@@ -2403,19 +2738,19 @@
       "tintColor": "#C96FAD",
       "versions": [
         {
-          "version": "4.1.0",
-          "date": "2026-11-18T16:37:57Z",
-          "localizedDescription": "## What's new in 4.1.0\n\n### New\n\n- Added Update All to Sources updates with search, a source picker for each app, and a choice to add, sign, or sign and install\n- Added long press actions to grouped updates, including Ignore Updates\n- Added a Versions to Delete option to Automatic Cleanup to also remove same or newer copies after installing\n- Added your Library's identifiers for the same app to the Identifier editor when signing\n\n### Improvements\n\n- Improved updates to keep the bundle identifier of your installed or signed copy, so they replace it instead of installing a second app\n\n### Fixes\n\n- Fixed apps missing their provisioning profile after signing and Remove Provisioning not working\n- Fixed large apps timing out or showing Failed while still installing\n- Fixed installs getting stuck halfway\n- Fixed tiny apps showing Failed after installing\n- Fixed the wrong app icon showing in Sources updates after another app finished updating\n- Fixed a black screen when using View in Sources from an update's source list\n\n\n## Install\n\n- Download **RyukSign.ipa** from the assets below and sign it, or\n- Add the RyukSign source to get updates in the app: `https://raw.githubusercontent.com/faroukbmiled/RyukSign/main/app-repo.json`\n\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.0.0...v4.1.0\n\n<sub>Built 2026-11-18 from [`fc365a3`](https://github.com/faroukbmiled/RyukSign/commit/fc365a31fb0981681a4d9a03ceabf344f53191ed)</sub>",
-          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.1.0/RyukSign.ipa",
-          "size": 22041701,
+          "version": "4.2.0",
+          "date": "2026-11-25T22:41:34Z",
+          "localizedDescription": "## What's new in 4.2.0\r\n\r\n### New\r\n\r\n- Added on-device pairing on iOS 27, no computer needed for a pairing file\r\n- Added certificate reordering with Move to Top, used everywhere you pick a certificate\r\n- Added certificate search\r\n- Added Japanese translation by @kinboy56\r\n\r\n### Improvements\r\n\r\n- Improved installs to show progress while the app is sent to iOS\r\n\r\n### Fixes\r\n\r\n- Fixed installs failing after the SSL certificate renews\r\n- Fixed installs staying stuck halfway when iOS hides install progress\r\n- Fixed untranslated text in the Tweak Manager\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.1.0...v4.2.0\r\n\r\n<sub>Built 2026-11-25 from [`49ccb30`](https://github.com/faroukbmiled/RyukSign/commit/49ccb3040ad6cf9753a420a8619f33faa186ca31)</sub>",
+          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.2.0/RyukSign.ipa",
+          "size": 22247678,
           "minOSVersion": "16.0"
         }
       ],
-      "version": "4.1.0",
-      "versionDate": "2026-11-18T16:37:57Z",
-      "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.1.0/RyukSign.ipa",
-      "size": 22041701,
-      "versionDescription": "## What's new in 4.1.0\n\n### New\n\n- Added Update All to Sources updates with search, a source picker for each app, and a choice to add, sign, or sign and install\n- Added long press actions to grouped updates, including Ignore Updates\n- Added a Versions to Delete option to Automatic Cleanup to also remove same or newer copies after installing\n- Added your Library's identifiers for the same app to the Identifier editor when signing\n\n### Improvements\n\n- Improved updates to keep the bundle identifier of your installed or signed copy, so they replace it instead of installing a second app\n\n### Fixes\n\n- Fixed apps missing their provisioning profile after signing and Remove Provisioning not working\n- Fixed large apps timing out or showing Failed while still installing\n- Fixed installs getting stuck halfway\n- Fixed tiny apps showing Failed after installing\n- Fixed the wrong app icon showing in Sources updates after another app finished updating\n- Fixed a black screen when using View in Sources from an update's source list\n\n\n## Install\n\n- Download **RyukSign.ipa** from the assets below and sign it, or\n- Add the RyukSign source to get updates in the app: `https://raw.githubusercontent.com/faroukbmiled/RyukSign/main/app-repo.json`\n\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.0.0...v4.1.0\n\n<sub>Built 2026-11-18 from [`fc365a3`](https://github.com/faroukbmiled/RyukSign/commit/fc365a31fb0981681a4d9a03ceabf344f53191ed)</sub>",
+      "version": "4.2.0",
+      "versionDate": "2026-11-25T22:41:34Z",
+      "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.2.0/RyukSign.ipa",
+      "size": 22247678,
+      "versionDescription": "## What's new in 4.2.0\r\n\r\n### New\r\n\r\n- Added on-device pairing on iOS 27, no computer needed for a pairing file\r\n- Added certificate reordering with Move to Top, used everywhere you pick a certificate\r\n- Added certificate search\r\n- Added Japanese translation by @kinboy56\r\n\r\n### Improvements\r\n\r\n- Improved installs to show progress while the app is sent to iOS\r\n\r\n### Fixes\r\n\r\n- Fixed installs failing after the SSL certificate renews\r\n- Fixed installs staying stuck halfway when iOS hides install progress\r\n- Fixed untranslated text in the Tweak Manager\r\n\r\n\r\n**Full changelog:** https://github.com/faroukbmiled/RyukSign/compare/v4.1.0...v4.2.0\r\n\r\n<sub>Built 2026-11-25 from [`49ccb30`](https://github.com/faroukbmiled/RyukSign/commit/49ccb3040ad6cf9753a420a8619f33faa186ca31)</sub>",
       "minOSVersion": "16.0"
     },
     {
@@ -2525,7 +2860,7 @@
         {
           "version": "1.1.1",
           "date": "2026-11-02T16:14:09Z",
-          "localizedDescription": "> **当前两端下载：** [macOS 1.0.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.0.1) · [iOS 1.1.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1)\n\n新增 **CineStill 800T**，已接入 iOS 与 macOS 的共享胶片目录。\n\n- 采用上游的无防光晕背层回反射模型，提供红色光晕和 **0–8 EV 高光余量**控制。\n- 新增按通用提示词生成的包装风格封面；两端卡片短名称统一为 **800T**，列表保留完整名称 **CineStill 800T**。\n- 复用 Vision3 500T 的原始乳剂数据与印相校准，保留 Hanze Qiu、Andrea Volpato 的来源记录及 GPL / CC BY-SA 声明。\n\n两端独立编号：**macOS 1.0.1（2）**、**iOS 1.1.1（3）**。\n\n[PR #2](https://github.com/akinal5765-byte/Silverphase/pull/2) 已合并。安装包来自提交 `0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a`，其源码树与合并后的 `main` 一致。包内附构建来源与开源声明，公开包不包含个人照片、私有材料或签名凭据。\n\n## 下载与安装\n\n下载 **`Silverphase-1.1.1-iOS-unsigned.ipa`**，适用于 **arm64、iOS / iPadOS 18 及以上**。\n\n这是**未签名 IPA**，需要自行完成设备签名和描述文件配置；请保留 `Silverphase-iOS-RequiredEntitlements.plist` 中的 Increased Memory Limit 能力。包内不提供证书、私钥或设备描述文件。安装方法见附件 `INSTALL.md`；校验值见 `SHA256SUMS.txt`，构建与来源信息见 `ios-build.json`。\n\n## 验证范围\n\n800T 的模拟器专项检查通过，公共 Release 构建与打包通过。完整移动端冒烟检查在后续读取原图细节时因内存不足中止，因此仍属部分覆盖。\n\n签名开发版本已单独覆盖安装到 Duo，保留照片库和编辑记录；安装后未启动应用或操作验证。此版本不新增真机触控、相册权限、内存能力或全分辨率导出的验收结论。\n\n[详细验证记录](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a/performance/VALIDATION-CINESTILL-2026-11-02.md)。",
+          "localizedDescription": "## English\n\n**Historical iOS / iPadOS 1.1.1 (build 3).** Adds CineStill 800T to the shared catalog, including red halation with 0–8 EV highlight headroom and a new illustrated cover. It reuses the Vision3 500T emulsion data and print calibration with upstream attribution.\n\nThe arm64 IPA in Assets is **unsigned**, requires iOS/iPadOS 18 or later, and needs user-managed signing and provisioning. See `INSTALL.md`, `SHA256SUMS.txt` and the included entitlement file. The 800T simulator checks and public packaging passed; the full mobile smoke check later stopped at a memory limit, and the installed Duo development build was not exercised. [Validation record](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a/performance/VALIDATION-CINESTILL-2026-11-02.md)\n\n---\n\n## 简体中文\n\n> **当前两端下载：** [macOS 1.0.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.0.1) · [iOS 1.1.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1)\n\n新增 **CineStill 800T**，已接入 iOS 与 macOS 的共享胶片目录。\n\n- 采用上游的无防光晕背层回反射模型，提供红色光晕和 **0–8 EV 高光余量**控制。\n- 新增按通用提示词生成的包装风格封面；两端卡片短名称统一为 **800T**，列表保留完整名称 **CineStill 800T**。\n- 复用 Vision3 500T 的原始乳剂数据与印相校准，保留 Hanze Qiu、Andrea Volpato 的来源记录及 GPL / CC BY-SA 声明。\n\n两端独立编号：**macOS 1.0.1（2）**、**iOS 1.1.1（3）**。\n\n[PR #2](https://github.com/akinal5765-byte/Silverphase/pull/2) 已合并。安装包来自提交 `0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a`，其源码树与合并后的 `main` 一致。包内附构建来源与开源声明，公开包不包含个人照片、私有材料或签名凭据。\n\n## 下载与安装\n\n下载 **`Silverphase-1.1.1-iOS-unsigned.ipa`**，适用于 **arm64、iOS / iPadOS 18 及以上**。\n\n这是**未签名 IPA**，需要自行完成设备签名和描述文件配置；请保留 `Silverphase-iOS-RequiredEntitlements.plist` 中的 Increased Memory Limit 能力。包内不提供证书、私钥或设备描述文件。安装方法见附件 `INSTALL.md`；校验值见 `SHA256SUMS.txt`，构建与来源信息见 `ios-build.json`。\n\n## 验证范围\n\n800T 的模拟器专项检查通过，公共 Release 构建与打包通过。完整移动端冒烟检查在后续读取原图细节时因内存不足中止，因此仍属部分覆盖。\n\n签名开发版本已单独覆盖安装到 Duo，保留照片库和编辑记录；安装后未启动应用或操作验证。此版本不新增真机触控、相册权限、内存能力或全分辨率导出的验收结论。\n\n[详细验证记录](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a/performance/VALIDATION-CINESTILL-2026-11-02.md)。",
           "downloadURL": "https://github.com/akinal5765-byte/Silverphase/releases/download/v1.1.1/Silverphase-1.1.1-iOS-unsigned.ipa",
           "size": 92284015,
           "minOSVersion": "18.0"
@@ -2535,7 +2870,7 @@
       "versionDate": "2026-11-02T16:14:09Z",
       "downloadURL": "https://github.com/akinal5765-byte/Silverphase/releases/download/v1.1.1/Silverphase-1.1.1-iOS-unsigned.ipa",
       "size": 92284015,
-      "versionDescription": "> **当前两端下载：** [macOS 1.0.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.0.1) · [iOS 1.1.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1)\n\n新增 **CineStill 800T**，已接入 iOS 与 macOS 的共享胶片目录。\n\n- 采用上游的无防光晕背层回反射模型，提供红色光晕和 **0–8 EV 高光余量**控制。\n- 新增按通用提示词生成的包装风格封面；两端卡片短名称统一为 **800T**，列表保留完整名称 **CineStill 800T**。\n- 复用 Vision3 500T 的原始乳剂数据与印相校准，保留 Hanze Qiu、Andrea Volpato 的来源记录及 GPL / CC BY-SA 声明。\n\n两端独立编号：**macOS 1.0.1（2）**、**iOS 1.1.1（3）**。\n\n[PR #2](https://github.com/akinal5765-byte/Silverphase/pull/2) 已合并。安装包来自提交 `0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a`，其源码树与合并后的 `main` 一致。包内附构建来源与开源声明，公开包不包含个人照片、私有材料或签名凭据。\n\n## 下载与安装\n\n下载 **`Silverphase-1.1.1-iOS-unsigned.ipa`**，适用于 **arm64、iOS / iPadOS 18 及以上**。\n\n这是**未签名 IPA**，需要自行完成设备签名和描述文件配置；请保留 `Silverphase-iOS-RequiredEntitlements.plist` 中的 Increased Memory Limit 能力。包内不提供证书、私钥或设备描述文件。安装方法见附件 `INSTALL.md`；校验值见 `SHA256SUMS.txt`，构建与来源信息见 `ios-build.json`。\n\n## 验证范围\n\n800T 的模拟器专项检查通过，公共 Release 构建与打包通过。完整移动端冒烟检查在后续读取原图细节时因内存不足中止，因此仍属部分覆盖。\n\n签名开发版本已单独覆盖安装到 Duo，保留照片库和编辑记录；安装后未启动应用或操作验证。此版本不新增真机触控、相册权限、内存能力或全分辨率导出的验收结论。\n\n[详细验证记录](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a/performance/VALIDATION-CINESTILL-2026-11-02.md)。",
+      "versionDescription": "## English\n\n**Historical iOS / iPadOS 1.1.1 (build 3).** Adds CineStill 800T to the shared catalog, including red halation with 0–8 EV highlight headroom and a new illustrated cover. It reuses the Vision3 500T emulsion data and print calibration with upstream attribution.\n\nThe arm64 IPA in Assets is **unsigned**, requires iOS/iPadOS 18 or later, and needs user-managed signing and provisioning. See `INSTALL.md`, `SHA256SUMS.txt` and the included entitlement file. The 800T simulator checks and public packaging passed; the full mobile smoke check later stopped at a memory limit, and the installed Duo development build was not exercised. [Validation record](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a/performance/VALIDATION-CINESTILL-2026-11-02.md)\n\n---\n\n## 简体中文\n\n> **当前两端下载：** [macOS 1.0.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.0.1) · [iOS 1.1.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1)\n\n新增 **CineStill 800T**，已接入 iOS 与 macOS 的共享胶片目录。\n\n- 采用上游的无防光晕背层回反射模型，提供红色光晕和 **0–8 EV 高光余量**控制。\n- 新增按通用提示词生成的包装风格封面；两端卡片短名称统一为 **800T**，列表保留完整名称 **CineStill 800T**。\n- 复用 Vision3 500T 的原始乳剂数据与印相校准，保留 Hanze Qiu、Andrea Volpato 的来源记录及 GPL / CC BY-SA 声明。\n\n两端独立编号：**macOS 1.0.1（2）**、**iOS 1.1.1（3）**。\n\n[PR #2](https://github.com/akinal5765-byte/Silverphase/pull/2) 已合并。安装包来自提交 `0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a`，其源码树与合并后的 `main` 一致。包内附构建来源与开源声明，公开包不包含个人照片、私有材料或签名凭据。\n\n## 下载与安装\n\n下载 **`Silverphase-1.1.1-iOS-unsigned.ipa`**，适用于 **arm64、iOS / iPadOS 18 及以上**。\n\n这是**未签名 IPA**，需要自行完成设备签名和描述文件配置；请保留 `Silverphase-iOS-RequiredEntitlements.plist` 中的 Increased Memory Limit 能力。包内不提供证书、私钥或设备描述文件。安装方法见附件 `INSTALL.md`；校验值见 `SHA256SUMS.txt`，构建与来源信息见 `ios-build.json`。\n\n## 验证范围\n\n800T 的模拟器专项检查通过，公共 Release 构建与打包通过。完整移动端冒烟检查在后续读取原图细节时因内存不足中止，因此仍属部分覆盖。\n\n签名开发版本已单独覆盖安装到 Duo，保留照片库和编辑记录；安装后未启动应用或操作验证。此版本不新增真机触控、相册权限、内存能力或全分辨率导出的验收结论。\n\n[详细验证记录](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a/performance/VALIDATION-CINESTILL-2026-11-02.md)。",
       "minOSVersion": "18.0"
     },
     {
@@ -2915,19 +3250,19 @@
       "tintColor": "#1E8FC7",
       "versions": [
         {
-          "version": "0.9.20",
-          "date": "2026-11-21T21:41:37Z",
-          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.20\n\nApps Manager backups, and safer handling of databases that are in use.\n\n## New\n\n- **Import Apps Manager backups** ([#19](https://github.com/kolbicz/WQFiles/issues/19)): **Apps** → tap the app → **Import as Backup…** now accepts `.adbk` files from Apps Manager. The app's data is saved as a normal WQ Files backup, ready to restore.\n  - Only the app's own data folder is imported. App Group data in the file isn't, because WQ Files backups don't include App Groups. The keychain items Apps Manager saves are encrypted, so they can't be imported either. When you import, WQ Files lists what it left out.\n  - If the file says it belongs to a different app than the one you tapped, WQ Files asks first, as with any other import.\n  - Opening an `.adbk` from the Files app or the share sheet doesn't start an import; start it from Apps.\n\n## Fixed\n\n- **Files another app is using:** deleting or replacing them, for example an app's database in its App Group while the app runs, failed with \"Resource temporarily unavailable (errno 35)\". WQ Files now says another app is using the file and that quitting that app and trying again should work. Its extensions or widgets can keep the file open even after you quit it.\n- **Databases in use stay intact:** an app's database comes with `-wal` and `-shm` files next to it, and while the app runs, iOS doesn't lock the `-wal` file. WQ Files could delete or replace it while refusing the database file, which lost the app's newest data. Now a database and its `-wal`, `-shm` and `-journal` files are only changed together: if one of them is in use, none of them is touched. This applies to deleting (also whole folders), replacing on import and editing.\n- **Deleting or importing several files at once:** each database is handled before its `-wal` and `-shm` files, which are skipped if the database itself couldn't be deleted or replaced. \"N of M files were imported\" is translated now.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to braless for the Apps Manager sample, and to everyone who sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `9ddfa3c1ff01de4d76f601d3b6b76390436136d529f029b9bfaa48c501cfe197`",
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.20/WQFiles.ipa",
-          "size": 2199929,
+          "version": "0.9.30",
+          "date": "2026-11-26T11:23:07Z",
+          "localizedDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.30\n\nShortcuts actions, and a round of fixes after a full review of the code: safer restores and imports, fewer hangs, and faster lists.\n\n## New\n\n- **Shortcuts actions:** WQ Files now adds actions to the Shortcuts app, for shortcuts and automations.\n  - **Files:** List Folder, Get File, Save File, Copy, Move, Rename, New Folder and Delete. They take full paths and work in any app's container, like the file browser.\n  - **Apps:** Clean App Caches and Back Up App Data, by bundle identifier. Clean App Caches also takes the identifier of an app extension, as the Cache Cleaner lists them.\n  - List Folder and Get File always work. Everything that changes files needs **Settings → Allow Shortcuts to Change Files**, which is off until you turn it on. Deleting and cleaning also need **Allow Deleting**.\n  - The actions follow the app's rules: deleted files go to Recently Deleted, a replaced file is kept in Backups, and nothing is replaced by accident: Copy and Save File give \"Name 2\" for a name that is taken, and Move, Rename and New Folder refuse it.\n  - An action that had to wait more than 20 seconds because WQ Files was busy is not run, so nothing is changed after Shortcuts has reported a failure.\n  - Most action names and descriptions in the Shortcuts app are in English for now.\n  - See [Shortcuts](https://github.com/kolbicz/WQFiles#shortcuts) in the README.\n- **Cache Cleaner:** the long-press menu of an app has **Copy Bundle ID**, handy for the Shortcuts actions.\n\n## Fixed\n\n### Files and folders\n\n- **Sort by Size:** when folder sizes finished measuring, the list was put in the new order but the rows on screen weren't. A tap, a swipe to delete or the long-press menu could then act on a different item than the row showed. The rows follow the order now.\n- **Folder sizes after an error:** after pulling down on a folder that first couldn't be listed, sizes were not measured until you left and came back.\n- **Folders with é, ü, Korean or similar characters in their path** could leave the access cache stuck, so every folder was refused until **Settings → Reset Access Cache**. They open normally now, and a cache that is already stuck is repaired on its own.\n- **Folders WQ Files couldn't open** were sometimes reported as cleaned or deleted, with nothing removed. They are reported as not accessible.\n- **Pictures over 4 MB** showed cut off, or as a hex dump. They are read whole and scaled down for viewing.\n- **Alphabet index** with Folders on Top listed its letters out of order in folders that hold both folders and files.\n- **Container roots and WQ Files' own backup folders** could be moved or renamed in the file browser. They are refused, as deleting them already was.\n- **Renaming, moving or uploading a file to a `-wal` or `-journal` name** next to a database another app has open is refused, as creating one already was.\n- **Importing several files with Keep Both:** when a database got a new name (\"db 2.sqlite\"), its `-wal` and `-shm` files kept their old names and landed next to the database that was already there, which could damage it. They now get the same new name.\n\n### Apps and backups\n\n- **Import as Backup:** on some devices nothing could be selected in the Files sheet ([#72](https://github.com/kolbicz/WQFiles/issues/72)). It now asks first whether you want to pick a file or a folder, and writes to the Log what the Files sheet returned.\n- **An interrupted restore that can't be undone** (the app was removed or reinstalled since, or its safety backup was deleted) blocked every restore of every app, with the same message at each launch. It is closed with a note that says where the data from before is.\n- **Imported backups with only Documents or only Library:** restoring one emptied the other folder of the app. It is left as it is now, and the import says when a folder is missing.\n- **Import as Backup** says how many symbolic links in the ZIP were left out, instead of calling the result verified without a word.\n- **A restore that was refused before it started** left a full \"Before restore\" copy of the app behind while saying nothing was changed.\n- **Selecting backups to delete:** a checked backup couldn't be unchecked.\n- **Cache Cleaner:** rows you unchecked were checked again by the rescan that starts on its own after 10 minutes or after cleaning. They stay unchecked; pull down to start over.\n- **Recently Deleted:** a database is restored together with its `-wal` and `-shm` files or not at all. Before, a failed restore could still leave the database in place. A `-wal` that was deleted together with its database now comes back with it; before, the database was restored without its latest changes.\n- **Apps reinstalled or updated since the app database was written:** the app's icon, its installed/offloaded state and **Open App Bundle** could point at the bundle of an earlier install. The bundle that exists is used.\n- **Your own Cache Cleaner entries** were offered as \"Add to Cache Cleaner\" again in the file browser after the app was reinstalled. They are recognised by app.\n- **An interrupted restore** could be closed at launch as \"app removed\" when the app's folder only couldn't be seen yet. Access is asked for before that is decided.\n\n### Viewers and editors\n\n- **Custom inspectors:** a faulty script could close WQ Files, or keep every later inspector waiting behind it. Scripts are stopped after about twice the time limit in total, and a replacement that doesn't load puts the inspector from before back. Where iOS offers no time limit for scripts, inspectors are not run.\n- **Syntax colors** stopped at the first very long text value (for example an embedded image in JSON), and a CSS file with a large embedded image could take minutes. Both are colored quickly and completely.\n- **SQLite:**\n  - Tapping **Edit** on a large database froze WQ Files until all row counts were done.\n  - A whole number too large for the database was stored as a different number without a warning.\n  - Scripts whose later statements need the earlier ones (create a table, then fill it) were refused.\n  - Scrolling far into a large table got slower with every page.\n- **Property lists:** negative numbers and numbers with \"e\" couldn't be typed into a Real value on iPhone, and \"1,5\" was refused in regions that write decimals with a comma.\n- **Hex editor on iPad:** changing bytes after rotating or resizing the window could close WQ Files.\n\n### Wi-Fi Sharing\n\n- The sharing screen now says that the connection is **not encrypted**: others on the same network can read the password and the files, so share only on a network you trust.\n- An upload is refused at the start when the device doesn't have room for it, and only one ZIP is prepared at a time, so a browser can't fill the device's storage.\n- A browser that connects and then sends nothing no longer holds a connection for good.\n\n### Start screen and settings\n\n- **Check for Updates** never reported a new version: it looked for the version in the wrong place of the update list. Versions after this one are announced on the start screen.\n- **Sharing Password** in the new design's Settings kept showing the old state after it was changed.\n- **Theme export:** the temporary copy stayed until the next launch after sharing.\n- **Reopen Last Folder** was skipped when the \"Not everything works here\" notice was shown.\n- **Switching New Design** after a failed access check showed \"Access check passed\", and hid the update notice until the next launch.\n- **App Store Icons:** turning the setting on had no effect on lists that were already loaded. Turning it off stops the requests that are under way.\n- **Themes** named \"Default\" or \"Color\" could be imported but never used.\n- **The scan question** (\"Scan all files?\") could disappear without an answer and leave the Apps and Cache scans waiting until WQ Files was restarted.\n\n## Faster\n\n- **Interrupted scans resume:** measuring an app's folder started from the beginning after every interruption. It continues where it stopped.\n- **Less memory** while measuring, cleaning, backing up and restoring large apps.\n- **Sharing a folder** no longer holds up folder listings and the Apps and Cache scans while the ZIP is made.\n- **Backup folders** and the **Backed Up** filter read the disk once per listing, not on every tap and keystroke.\n\n## Housekeeping\n\n- Temporary copies left behind when WQ Files was closed by iOS (database copies, uploads, ZIPs) are removed at the next launch.\n- The in-app Log keeps the newest lines, about 1 MB, and says how many earlier lines it left out.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `28deac3c001962a0431532644452efdba24d97c1913a5d9193f5339aba7b9a11`",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
+          "size": 2268148,
           "minOSVersion": "26.0"
         }
       ],
-      "version": "0.9.20",
-      "versionDate": "2026-11-21T21:41:37Z",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.20/WQFiles.ipa",
-      "size": 2199929,
-      "versionDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.20\n\nApps Manager backups, and safer handling of databases that are in use.\n\n## New\n\n- **Import Apps Manager backups** ([#19](https://github.com/kolbicz/WQFiles/issues/19)): **Apps** → tap the app → **Import as Backup…** now accepts `.adbk` files from Apps Manager. The app's data is saved as a normal WQ Files backup, ready to restore.\n  - Only the app's own data folder is imported. App Group data in the file isn't, because WQ Files backups don't include App Groups. The keychain items Apps Manager saves are encrypted, so they can't be imported either. When you import, WQ Files lists what it left out.\n  - If the file says it belongs to a different app than the one you tapped, WQ Files asks first, as with any other import.\n  - Opening an `.adbk` from the Files app or the share sheet doesn't start an import; start it from Apps.\n\n## Fixed\n\n- **Files another app is using:** deleting or replacing them, for example an app's database in its App Group while the app runs, failed with \"Resource temporarily unavailable (errno 35)\". WQ Files now says another app is using the file and that quitting that app and trying again should work. Its extensions or widgets can keep the file open even after you quit it.\n- **Databases in use stay intact:** an app's database comes with `-wal` and `-shm` files next to it, and while the app runs, iOS doesn't lock the `-wal` file. WQ Files could delete or replace it while refusing the database file, which lost the app's newest data. Now a database and its `-wal`, `-shm` and `-journal` files are only changed together: if one of them is in use, none of them is touched. This applies to deleting (also whole folders), replacing on import and editing.\n- **Deleting or importing several files at once:** each database is handled before its `-wal` and `-shm` files, which are skipped if the database itself couldn't be deleted or replaced. \"N of M files were imported\" is translated now.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to braless for the Apps Manager sample, and to everyone who sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `9ddfa3c1ff01de4d76f601d3b6b76390436136d529f029b9bfaa48c501cfe197`",
+      "version": "0.9.30",
+      "versionDate": "2026-11-26T11:23:07Z",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
+      "size": 2268148,
+      "versionDescription": "> **Requires:** iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. **Not supported:** iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see [Tested devices](https://github.com/kolbicz/WQFiles#tested-devices).\n> **Needs:** a sideloading tool that keeps the App Group entitlement; see [Signing](https://github.com/kolbicz/WQFiles#signing-the-app-group) in the README.\n\n# Worse Query Files 0.9.30\n\nShortcuts actions, and a round of fixes after a full review of the code: safer restores and imports, fewer hangs, and faster lists.\n\n## New\n\n- **Shortcuts actions:** WQ Files now adds actions to the Shortcuts app, for shortcuts and automations.\n  - **Files:** List Folder, Get File, Save File, Copy, Move, Rename, New Folder and Delete. They take full paths and work in any app's container, like the file browser.\n  - **Apps:** Clean App Caches and Back Up App Data, by bundle identifier. Clean App Caches also takes the identifier of an app extension, as the Cache Cleaner lists them.\n  - List Folder and Get File always work. Everything that changes files needs **Settings → Allow Shortcuts to Change Files**, which is off until you turn it on. Deleting and cleaning also need **Allow Deleting**.\n  - The actions follow the app's rules: deleted files go to Recently Deleted, a replaced file is kept in Backups, and nothing is replaced by accident: Copy and Save File give \"Name 2\" for a name that is taken, and Move, Rename and New Folder refuse it.\n  - An action that had to wait more than 20 seconds because WQ Files was busy is not run, so nothing is changed after Shortcuts has reported a failure.\n  - Most action names and descriptions in the Shortcuts app are in English for now.\n  - See [Shortcuts](https://github.com/kolbicz/WQFiles#shortcuts) in the README.\n- **Cache Cleaner:** the long-press menu of an app has **Copy Bundle ID**, handy for the Shortcuts actions.\n\n## Fixed\n\n### Files and folders\n\n- **Sort by Size:** when folder sizes finished measuring, the list was put in the new order but the rows on screen weren't. A tap, a swipe to delete or the long-press menu could then act on a different item than the row showed. The rows follow the order now.\n- **Folder sizes after an error:** after pulling down on a folder that first couldn't be listed, sizes were not measured until you left and came back.\n- **Folders with é, ü, Korean or similar characters in their path** could leave the access cache stuck, so every folder was refused until **Settings → Reset Access Cache**. They open normally now, and a cache that is already stuck is repaired on its own.\n- **Folders WQ Files couldn't open** were sometimes reported as cleaned or deleted, with nothing removed. They are reported as not accessible.\n- **Pictures over 4 MB** showed cut off, or as a hex dump. They are read whole and scaled down for viewing.\n- **Alphabet index** with Folders on Top listed its letters out of order in folders that hold both folders and files.\n- **Container roots and WQ Files' own backup folders** could be moved or renamed in the file browser. They are refused, as deleting them already was.\n- **Renaming, moving or uploading a file to a `-wal` or `-journal` name** next to a database another app has open is refused, as creating one already was.\n- **Importing several files with Keep Both:** when a database got a new name (\"db 2.sqlite\"), its `-wal` and `-shm` files kept their old names and landed next to the database that was already there, which could damage it. They now get the same new name.\n\n### Apps and backups\n\n- **Import as Backup:** on some devices nothing could be selected in the Files sheet ([#72](https://github.com/kolbicz/WQFiles/issues/72)). It now asks first whether you want to pick a file or a folder, and writes to the Log what the Files sheet returned.\n- **An interrupted restore that can't be undone** (the app was removed or reinstalled since, or its safety backup was deleted) blocked every restore of every app, with the same message at each launch. It is closed with a note that says where the data from before is.\n- **Imported backups with only Documents or only Library:** restoring one emptied the other folder of the app. It is left as it is now, and the import says when a folder is missing.\n- **Import as Backup** says how many symbolic links in the ZIP were left out, instead of calling the result verified without a word.\n- **A restore that was refused before it started** left a full \"Before restore\" copy of the app behind while saying nothing was changed.\n- **Selecting backups to delete:** a checked backup couldn't be unchecked.\n- **Cache Cleaner:** rows you unchecked were checked again by the rescan that starts on its own after 10 minutes or after cleaning. They stay unchecked; pull down to start over.\n- **Recently Deleted:** a database is restored together with its `-wal` and `-shm` files or not at all. Before, a failed restore could still leave the database in place. A `-wal` that was deleted together with its database now comes back with it; before, the database was restored without its latest changes.\n- **Apps reinstalled or updated since the app database was written:** the app's icon, its installed/offloaded state and **Open App Bundle** could point at the bundle of an earlier install. The bundle that exists is used.\n- **Your own Cache Cleaner entries** were offered as \"Add to Cache Cleaner\" again in the file browser after the app was reinstalled. They are recognised by app.\n- **An interrupted restore** could be closed at launch as \"app removed\" when the app's folder only couldn't be seen yet. Access is asked for before that is decided.\n\n### Viewers and editors\n\n- **Custom inspectors:** a faulty script could close WQ Files, or keep every later inspector waiting behind it. Scripts are stopped after about twice the time limit in total, and a replacement that doesn't load puts the inspector from before back. Where iOS offers no time limit for scripts, inspectors are not run.\n- **Syntax colors** stopped at the first very long text value (for example an embedded image in JSON), and a CSS file with a large embedded image could take minutes. Both are colored quickly and completely.\n- **SQLite:**\n  - Tapping **Edit** on a large database froze WQ Files until all row counts were done.\n  - A whole number too large for the database was stored as a different number without a warning.\n  - Scripts whose later statements need the earlier ones (create a table, then fill it) were refused.\n  - Scrolling far into a large table got slower with every page.\n- **Property lists:** negative numbers and numbers with \"e\" couldn't be typed into a Real value on iPhone, and \"1,5\" was refused in regions that write decimals with a comma.\n- **Hex editor on iPad:** changing bytes after rotating or resizing the window could close WQ Files.\n\n### Wi-Fi Sharing\n\n- The sharing screen now says that the connection is **not encrypted**: others on the same network can read the password and the files, so share only on a network you trust.\n- An upload is refused at the start when the device doesn't have room for it, and only one ZIP is prepared at a time, so a browser can't fill the device's storage.\n- A browser that connects and then sends nothing no longer holds a connection for good.\n\n### Start screen and settings\n\n- **Check for Updates** never reported a new version: it looked for the version in the wrong place of the update list. Versions after this one are announced on the start screen.\n- **Sharing Password** in the new design's Settings kept showing the old state after it was changed.\n- **Theme export:** the temporary copy stayed until the next launch after sharing.\n- **Reopen Last Folder** was skipped when the \"Not everything works here\" notice was shown.\n- **Switching New Design** after a failed access check showed \"Access check passed\", and hid the update notice until the next launch.\n- **App Store Icons:** turning the setting on had no effect on lists that were already loaded. Turning it off stops the requests that are under way.\n- **Themes** named \"Default\" or \"Color\" could be imported but never used.\n- **The scan question** (\"Scan all files?\") could disappear without an answer and leave the Apps and Cache scans waiting until WQ Files was restarted.\n\n## Faster\n\n- **Interrupted scans resume:** measuring an app's folder started from the beginning after every interruption. It continues where it stopped.\n- **Less memory** while measuring, cleaning, backing up and restoring large apps.\n- **Sharing a folder** no longer holds up folder listings and the Apps and Cache scans while the ZIP is made.\n- **Backup folders** and the **Backed Up** filter read the disk once per listing, not on every tap and keystroke.\n\n## Housekeeping\n\n- Temporary copies left behind when WQ Files was closed by iOS (database copies, uploads, ZIPs) are removed at the next launch.\n- The in-app Log keeps the newest lines, about 1 MB, and says how many earlier lines it left out.\n\n## Credit\n\nNew design: GpGp700. Sandbox technique: [worse_query](https://github.com/forcequitOS/worse_query) by Taj C (forcequit). Container enumeration: [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: `28deac3c001962a0431532644452efdba24d97c1913a5d9193f5339aba7b9a11`",
       "minOSVersion": "26.0"
     },
     {
@@ -3037,19 +3372,19 @@
       "tintColor": "#1060F0",
       "versions": [
         {
-          "version": "1.0.26",
-          "date": "2026-11-24T07:09:57Z",
-          "localizedDescription": "## WrapPin 1.0.26（Build 96）\n\n- **当前模拟目标** · 固定模拟时，地图单独标出当前目标。选中其他地点后，点「查看模拟位置」可以回到当前目标。#57\n- **精确选点** · 打开地图上的准星按钮，拖动地图或用摇杆微调。点「确认选点」后，再点「开始模拟定位」或「更换模拟位置」应用坐标。#58 #59\n- **选点面板** · 地点标题、收藏和清除按钮固定在面板上方。空间不足时可以滚动下方选项。\n- **收藏重命名** · 在「收藏与历史」里点收藏旁的铅笔，改名后保留原坐标和地址。#61\n\n### 安装\n\n- **Standard** · 使用 SideStore 等工具签装，运行时使用兼容的外部设备隧道。\n- **Tunnel** · 主 App 和内置扩展都需要支持 Packet Tunnel 的签名配置。\n\n两版均为未签名 IPA，支持 iOS/iPadOS 18.0 及以上。覆盖升级时使用原版本类型和签名身份。[安装说明](https://github.com/suversal/WrapPin/blob/v1.0.26/Documentation/Installation.zh-CN.md)\n\n[简体中文更新说明](https://github.com/suversal/WrapPin/blob/v1.0.26/Documentation/Release-1.0.26.zh-CN.md) · [English release notes](https://github.com/suversal/WrapPin/blob/v1.0.26/Documentation/Release-1.0.26.md)",
-          "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.26/WrapPin-Standard-1.0.26-build96-unsigned.ipa",
-          "size": 7161177,
+          "version": "1.0.27",
+          "date": "2026-11-26T14:45:47Z",
+          "localizedDescription": "## WrapPin 1.0.27（Build 106）\n\n### 更新内容\n- **支持保存自定义路线**：可在“收藏与历史”中管理、重命名或删除已保存的自定义路线，一键载入路线途经点、坐标模式与速度。\n- **地图最近搜索记录**：在搜索框下方展示近期搜过的地点，点击即可快速复用。\n- **iOS 26+ Liquid Glass 与交互打磨**：适配 Liquid Glass 视觉风格，优化底部面板拖拽物理手感，以及首页地图、路线编辑和精确选点的浮层细节。\n\n### What's New\n- **Saved Custom Routes**: Save custom routes for reuse, rename or delete them in Saved Places, and reload their waypoints, coordinate mode and speed in one tap.\n- **Recent Map Searches**: Show recent searches below the map search bar for quick reuse without retyping.\n- **iOS 26+ Liquid Glass & Interaction Polish**: Refined Liquid Glass styling, smoother bottom-dock drag physics, and cleaner map overlays across the home map, route editors and precision picker.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n- **Standard（SideStore 推荐）**：`WrapPin-Standard-1.0.27-build106-unsigned.ipa`\n  - SHA-256: `e4391ec3f1c0bdc04d90551363fd85212e593cb74a0a40a1b4fec27611ecac1a`\n- **Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）**：`WrapPin-Tunnel-1.0.27-build106-unsigned.ipa`\n  - SHA-256: `4c20b5b1438e4da4aba38bc1cf0ddac716d008715f6d6d1330c51d260e665653`",
+          "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.27/WrapPin-Standard-1.0.27-build106-unsigned.ipa",
+          "size": 7254821,
           "minOSVersion": "18.0"
         }
       ],
-      "version": "1.0.26",
-      "versionDate": "2026-11-24T07:09:57Z",
-      "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.26/WrapPin-Standard-1.0.26-build96-unsigned.ipa",
-      "size": 7161177,
-      "versionDescription": "## WrapPin 1.0.26（Build 96）\n\n- **当前模拟目标** · 固定模拟时，地图单独标出当前目标。选中其他地点后，点「查看模拟位置」可以回到当前目标。#57\n- **精确选点** · 打开地图上的准星按钮，拖动地图或用摇杆微调。点「确认选点」后，再点「开始模拟定位」或「更换模拟位置」应用坐标。#58 #59\n- **选点面板** · 地点标题、收藏和清除按钮固定在面板上方。空间不足时可以滚动下方选项。\n- **收藏重命名** · 在「收藏与历史」里点收藏旁的铅笔，改名后保留原坐标和地址。#61\n\n### 安装\n\n- **Standard** · 使用 SideStore 等工具签装，运行时使用兼容的外部设备隧道。\n- **Tunnel** · 主 App 和内置扩展都需要支持 Packet Tunnel 的签名配置。\n\n两版均为未签名 IPA，支持 iOS/iPadOS 18.0 及以上。覆盖升级时使用原版本类型和签名身份。[安装说明](https://github.com/suversal/WrapPin/blob/v1.0.26/Documentation/Installation.zh-CN.md)\n\n[简体中文更新说明](https://github.com/suversal/WrapPin/blob/v1.0.26/Documentation/Release-1.0.26.zh-CN.md) · [English release notes](https://github.com/suversal/WrapPin/blob/v1.0.26/Documentation/Release-1.0.26.md)",
+      "version": "1.0.27",
+      "versionDate": "2026-11-26T14:45:47Z",
+      "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.27/WrapPin-Standard-1.0.27-build106-unsigned.ipa",
+      "size": 7254821,
+      "versionDescription": "## WrapPin 1.0.27（Build 106）\n\n### 更新内容\n- **支持保存自定义路线**：可在“收藏与历史”中管理、重命名或删除已保存的自定义路线，一键载入路线途经点、坐标模式与速度。\n- **地图最近搜索记录**：在搜索框下方展示近期搜过的地点，点击即可快速复用。\n- **iOS 26+ Liquid Glass 与交互打磨**：适配 Liquid Glass 视觉风格，优化底部面板拖拽物理手感，以及首页地图、路线编辑和精确选点的浮层细节。\n\n### What's New\n- **Saved Custom Routes**: Save custom routes for reuse, rename or delete them in Saved Places, and reload their waypoints, coordinate mode and speed in one tap.\n- **Recent Map Searches**: Show recent searches below the map search bar for quick reuse without retyping.\n- **iOS 26+ Liquid Glass & Interaction Polish**: Refined Liquid Glass styling, smoother bottom-dock drag physics, and cleaner map overlays across the home map, route editors and precision picker.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n- **Standard（SideStore 推荐）**：`WrapPin-Standard-1.0.27-build106-unsigned.ipa`\n  - SHA-256: `e4391ec3f1c0bdc04d90551363fd85212e593cb74a0a40a1b4fec27611ecac1a`\n- **Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）**：`WrapPin-Tunnel-1.0.27-build106-unsigned.ipa`\n  - SHA-256: `4c20b5b1438e4da4aba38bc1cf0ddac716d008715f6d6d1330c51d260e665653`",
       "minOSVersion": "18.0"
     },
     {
@@ -3116,26 +3451,191 @@
   ],
   "news": [
     {
-      "appID": "com.armsx2.ios",
-      "title": "ARMSX2 2.6.1 · 25 Nov 2026",
-      "identifier": "ARMSX2-release-iOSv2.6.1",
-      "caption": "ARMSX2 2.6.1 is available.",
-      "date": "2026-11-25T19:03:43Z",
-      "tintColor": "#3CAEFF",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/iOSv2.6.1"
-    },
-    {
       "appID": "org.moviepilot.app",
-      "title": "MoviePilot 2.0.4 · 25 Nov 2026",
-      "identifier": "MoviePilot-release-v2.0.4",
-      "caption": "MoviePilot 2.0.4 is available.",
-      "date": "2026-11-25T17:55:21Z",
+      "title": "MoviePilot 2.0.10 · 27 Nov 2026",
+      "identifier": "MoviePilot-release-v2.0.10",
+      "caption": "MoviePilot 2.0.10 is available.",
+      "date": "2026-11-27T19:37:53Z",
       "tintColor": "#8844F6",
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilot-App/images/news.webp",
       "notify": true,
-      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.4"
+      "url": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.0.10"
+    },
+    {
+      "appID": "com.liuliuya.PiliNative",
+      "title": "LiLite 1.0.42 · 27 Nov 2026",
+      "identifier": "LiLite-release-v1.0.42",
+      "caption": "LiLite 1.0.42 is available.",
+      "date": "2026-11-27T18:31:56Z",
+      "tintColor": "#14C8F5",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/LiLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.42"
+    },
+    {
+      "appID": "com.g8row.photosbackup",
+      "title": "Photos Backup 0.4.1 · 27 Nov 2026",
+      "identifier": "Photos Backup-release-0.4.1",
+      "caption": "Photos Backup 0.4.1 is available.",
+      "date": "2026-11-27T13:11:42Z",
+      "tintColor": "#2080F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PhotosBackup/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/g8row/PhotosBackup/releases/tag/0.4.1"
+    },
+    {
+      "appID": "dev.reloc.ios",
+      "title": "Reloc 1.0.4 · 27 Nov 2026",
+      "identifier": "Reloc-release-v1.0.4",
+      "caption": "Reloc 1.0.4 is available.",
+      "date": "2026-11-27T11:22:31Z",
+      "tintColor": "#FD7A65",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Reloc/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Reukix/Reloc/releases/tag/v1.0.4"
+    },
+    {
+      "appID": "com.kdt.livecontainer",
+      "title": "LiveContainer+SideStore 3.8.14 · 27 Nov 2026",
+      "identifier": "LiveContainer+SideStore-release-nightly",
+      "caption": "LiveContainer+SideStore 3.8.14 is available.",
+      "date": "2026-11-27T08:54:37Z",
+      "tintColor": "#0784FC",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/LiveContainer+SideStore/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly"
+    },
+    {
+      "appID": "dev.huichen.atlas",
+      "title": "Account Atlas 2.5 · 27 Nov 2026",
+      "identifier": "Account Atlas-release-v2.5",
+      "caption": "Account Atlas 2.5 is available.",
+      "date": "2026-11-27T07:11:04Z",
+      "tintColor": "#0A84FF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AccountAtlas/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Ckxkx/account-atlas/releases/tag/v2.5"
+    },
+    {
+      "appID": "com.altman.moviepilot",
+      "title": "MoviePilotLite 1.3.3 · 27 Nov 2026",
+      "identifier": "MoviePilotLite-release-release-v1.3.3-2026-11-27",
+      "caption": "MoviePilotLite 1.3.3 is available.",
+      "date": "2026-11-27T07:03:46Z",
+      "tintColor": "#8050F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilotLite/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-11-27"
+    },
+    {
+      "appID": "app.anich",
+      "title": "AniCh 1.5.28 · 27 Nov 2026",
+      "identifier": "AniCh-release-1.5.28",
+      "caption": "AniCh 1.5.28 is available.",
+      "date": "2026-11-27T01:01:29Z",
+      "tintColor": "#F0E0D0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.28"
+    },
+    {
+      "appID": "me.rrmm.douduo",
+      "title": "DouDuo 1.7.5 · 26 Nov 2026",
+      "identifier": "DouDuo-release-v1.7.5",
+      "caption": "DouDuo 1.7.5 is available.",
+      "date": "2026-11-26T20:01:46Z",
+      "tintColor": "#FE2C55",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/DouDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/DouDuo/releases/tag/v1.7.5"
+    },
+    {
+      "appID": "me.rrmm.hongguo",
+      "title": "GuoDuo 1.0.1 · 26 Nov 2026",
+      "identifier": "GuoDuo-release-v1.0.1",
+      "caption": "GuoDuo 1.0.1 is available.",
+      "date": "2026-11-26T16:49:45Z",
+      "tintColor": "#EE3B45",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/GuoDuo/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/81199000/GuoDuo/releases/tag/v1.0.1"
+    },
+    {
+      "appID": "com.suversal.wrappin",
+      "title": "WrapPin 1.0.27 · 26 Nov 2026",
+      "identifier": "WrapPin-release-v1.0.27",
+      "caption": "WrapPin 1.0.27 is available.",
+      "date": "2026-11-26T14:45:47Z",
+      "tintColor": "#1060F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.27"
+    },
+    {
+      "appID": "com.local.STV",
+      "title": "i短剧 1.6b41 · 26 Nov 2026",
+      "identifier": "i短剧-release-v1.6b41",
+      "caption": "i短剧 1.6b41 is available.",
+      "date": "2026-11-26T14:44:55Z",
+      "tintColor": "#F05060",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/iDuanJu/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.6b41"
+    },
+    {
+      "appID": "cz.kolbi.wqfiles",
+      "title": "WQ Files 0.9.30 · 26 Nov 2026",
+      "identifier": "WQ Files-release-v0.9.30",
+      "caption": "WQ Files 0.9.30 is available.",
+      "date": "2026-11-26T11:23:07Z",
+      "tintColor": "#1E8FC7",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.30"
+    },
+    {
+      "appID": "com.example.kazumi",
+      "title": "Kazumi 2.4.7 · 26 Nov 2026",
+      "identifier": "Kazumi-release-2.4.7",
+      "caption": "Kazumi 2.4.7 is available.",
+      "date": "2026-11-26T05:31:42Z",
+      "tintColor": "#4CAF50",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.4.7"
+    },
+    {
+      "appID": "io.nekohasekai.screensharing",
+      "title": "Open Screen Sharing 1.0.11 · 26 Nov 2026",
+      "identifier": "Open Screen Sharing-release-v1.0.11",
+      "caption": "Open Screen Sharing 1.0.11 is available.",
+      "date": "2026-11-26T04:39:39Z",
+      "tintColor": "#1060F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/OpenScreenSharing/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.0.11"
+    },
+    {
+      "appID": "ryuk2.anoxclan.com",
+      "title": "RyukSign 4.2.0 · 25 Nov 2026",
+      "identifier": "RyukSign-release-v4.2.0",
+      "caption": "RyukSign 4.2.0 is available.",
+      "date": "2026-11-25T22:41:34Z",
+      "tintColor": "#C96FAD",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.2.0"
+    },
+    {
+      "appID": "com.armsx2.ios",
+      "title": "ARMSX2 2.6.1-nightly.20261125.2101 · 25 Nov 2026",
+      "identifier": "ARMSX2-release-nightly-20261125",
+      "caption": "ARMSX2 2.6.1-nightly.20261125.2101 is available.",
+      "date": "2026-11-25T21:31:21Z",
+      "tintColor": "#3CAEFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/ARMSX2/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261125"
     },
     {
       "appID": "io.nekohasekai.swipt",
@@ -3158,6 +3658,17 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/BCD/images/news.webp",
       "notify": true,
       "url": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.721"
+    },
+    {
+      "appID": "com.wm0104.RepoPocket",
+      "title": "RepoPocket 1.2.8 · 25 Nov 2026",
+      "identifier": "RepoPocket-release-v1.2.8",
+      "caption": "RepoPocket 1.2.8 is available.",
+      "date": "2026-11-25T07:40:38Z",
+      "tintColor": "#1080F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RepoPocket/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.8"
     },
     {
       "appID": "com.huamu013.ZhihuMinusMinus",
@@ -3270,26 +3781,26 @@
       "url": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.6.41"
     },
     {
-      "appID": "com.suversal.wrappin",
-      "title": "WrapPin 1.0.26 · 24 Nov 2026",
-      "identifier": "WrapPin-release-v1.0.26",
-      "caption": "WrapPin 1.0.26 is available.",
-      "date": "2026-11-24T07:09:57Z",
-      "tintColor": "#1060F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WrapPin/images/news.webp",
+      "appID": "com.coolapk.desktop",
+      "title": "CoolapkDesktop 1.48.0 · 24 Nov 2026",
+      "identifier": "CoolapkDesktop-release-v1.48.0",
+      "caption": "CoolapkDesktop 1.48.0 is available.",
+      "date": "2026-11-24T03:05:28Z",
+      "tintColor": "#24C8DB",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/CoolapkDesktop/images/news.webp",
       "notify": true,
-      "url": "https://github.com/suversal/WrapPin/releases/tag/v1.0.26"
+      "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.48.0"
     },
     {
-      "appID": "io.nekohasekai.screensharing",
-      "title": "Open Screen Sharing 1.0.10 · 24 Nov 2026",
-      "identifier": "Open Screen Sharing-release-v1.0.10",
-      "caption": "Open Screen Sharing 1.0.10 is available.",
-      "date": "2026-11-24T04:34:33Z",
-      "tintColor": "#1060F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/OpenScreenSharing/images/news.webp",
+      "appID": "com.rayc.cilicili",
+      "title": "cilicili 1.1.8 · 23 Nov 2026",
+      "identifier": "cilicili-release-v1.1.8",
+      "caption": "cilicili 1.1.8 is available.",
+      "date": "2026-11-23T17:50:55Z",
+      "tintColor": "#F06090",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/cilicili/images/news.webp",
       "notify": true,
-      "url": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.0.10"
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v1.1.8"
     },
     {
       "appID": "app.local.iPadn",
@@ -3358,17 +3869,6 @@
       "url": "https://github.com/yangokok886/dylix/releases/tag/v1.1.4"
     },
     {
-      "appID": "com.example.kazumi",
-      "title": "Kazumi 2.4.6 · 22 Nov 2026",
-      "identifier": "Kazumi-release-2.4.6",
-      "caption": "Kazumi 2.4.6 is available.",
-      "date": "2026-11-22T05:42:23Z",
-      "tintColor": "#4CAF50",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Kazumi/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.4.6"
-    },
-    {
       "appID": "com.ligg.animeflow",
       "title": "AnimeFlow 2.7.0 · 22 Nov 2026",
       "identifier": "AnimeFlow-release-v2.7.0",
@@ -3378,17 +3878,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AnimeFlow/images/news.webp",
       "notify": true,
       "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.7.0"
-    },
-    {
-      "appID": "cz.kolbi.wqfiles",
-      "title": "WQ Files 0.9.20 · 21 Nov 2026",
-      "identifier": "WQ Files-release-v0.9.20",
-      "caption": "WQ Files 0.9.20 is available.",
-      "date": "2026-11-21T21:41:37Z",
-      "tintColor": "#1E8FC7",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/WQFiles/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.20"
     },
     {
       "appID": "com.nuvio.media",
@@ -3446,17 +3935,6 @@
       "url": "https://github.com/kodjodevf/mangayomi/releases/tag/v0.9.97"
     },
     {
-      "appID": "com.kdt.livecontainer",
-      "title": "LiveContainer+SideStore 3.8.14 · 20 Nov 2026",
-      "identifier": "LiveContainer+SideStore-release-nightly",
-      "caption": "LiveContainer+SideStore 3.8.14 is available.",
-      "date": "2026-11-20T15:07:22Z",
-      "tintColor": "#0784FC",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/master/apps/LiveContainer+SideStore/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly"
-    },
-    {
       "appID": "com.yoroin.globalrefresh",
       "title": "GlobalRefresh 1.1.2 · 20 Nov 2026",
       "identifier": "GlobalRefresh-release-v1.1.2",
@@ -3479,15 +3957,15 @@
       "url": "https://github.com/Kianuni/WQGuard/releases/tag/v1.3.6"
     },
     {
-      "appID": "com.altman.moviepilot",
-      "title": "MoviePilotLite 1.3.3 · 20 Nov 2026",
-      "identifier": "MoviePilotLite-release-release-v1.3.3-2026-11-20",
-      "caption": "MoviePilotLite 1.3.3 is available.",
-      "date": "2026-11-20T06:01:32Z",
-      "tintColor": "#8050F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/MoviePilotLite/images/news.webp",
+      "appID": "com.kianuni.Camlo",
+      "title": "Camlo 1.3.4 · 20 Nov 2026",
+      "identifier": "Camlo-release-v1.3.4",
+      "caption": "Camlo 1.3.4 is available.",
+      "date": "2026-11-20T07:44:48Z",
+      "tintColor": "#6B4EFF",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Camlo/images/news.webp",
       "notify": true,
-      "url": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-11-20"
+      "url": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.4"
     },
     {
       "appID": "com.example.HermesEnabler",
@@ -3499,17 +3977,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/HermesEnabler/images/news.webp",
       "notify": true,
       "url": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.3"
-    },
-    {
-      "appID": "ryuk2.anoxclan.com",
-      "title": "RyukSign 4.1.0 · 18 Nov 2026",
-      "identifier": "RyukSign-release-v4.1.0",
-      "caption": "RyukSign 4.1.0 is available.",
-      "date": "2026-11-18T16:37:57Z",
-      "tintColor": "#C96FAD",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/RyukSign/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.1.0"
     },
     {
       "appID": "com.nusanx.studio",
@@ -3721,17 +4188,6 @@
       "url": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70"
     },
     {
-      "appID": "com.g8row.photosbackup",
-      "title": "Photos Backup 0.3.8 · 10 Nov 2026",
-      "identifier": "Photos Backup-release-0.3.8",
-      "caption": "Photos Backup 0.3.8 is available.",
-      "date": "2026-11-10T17:28:17Z",
-      "tintColor": "#2080F0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/PhotosBackup/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/g8row/PhotosBackup/releases/tag/0.3.8"
-    },
-    {
       "appID": "org.spotube.spotube.Spotube",
       "title": "Spotube 6.0.0 · 10 Nov 2026",
       "identifier": "Spotube-release-v6.0.0",
@@ -3919,6 +4375,17 @@
       "url": "https://github.com/999sian/melee-pc/releases/tag/v0.4.2"
     },
     {
+      "appID": "com.sean.roamcontrol",
+      "title": "Roam Control 0.9.9 · 20 Oct 2026",
+      "identifier": "Roam Control-release-v0.9.9",
+      "caption": "Roam Control 0.9.9 is available.",
+      "date": "2026-10-20T19:33:03Z",
+      "tintColor": "#1090F0",
+      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Roam-Control/images/news.webp",
+      "notify": true,
+      "url": "https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9"
+    },
+    {
       "appID": "wiki.qaq.Asspp",
       "title": "Asspp 4.2.0 · 20 Oct 2026",
       "identifier": "Asspp-release-4.2.2",
@@ -4016,17 +4483,6 @@
       "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/Shirox/images/news.webp",
       "notify": true,
       "url": "https://github.com/xibrox/Shirox/releases/tag/latest"
-    },
-    {
-      "appID": "app.anich",
-      "title": "AniCh 1.5.27 · 05 Oct 2026",
-      "identifier": "AniCh-release-1.5.27",
-      "caption": "AniCh 1.5.27 is available.",
-      "date": "2026-10-05T03:15:29Z",
-      "tintColor": "#F0E0D0",
-      "imageURL": "https://raw.githubusercontent.com/bebound/AltGallery/refs/heads/master/apps/AniCh/images/news.webp",
-      "notify": true,
-      "url": "https://github.com/Sle2p/AniCh/releases/tag/1.5.27"
     },
     {
       "appID": "com.mak5er.aircard",
